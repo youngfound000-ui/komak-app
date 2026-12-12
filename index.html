@@ -210,6 +210,9 @@
   // =============================================
 
   const tg = window.Telegram && window.Telegram.WebApp;
+  // Haqiqiy Telegram ichida platform 'android', 'ios', 'tdesktop' va h.k. bo‘ladi, oddiy brauzerda — 'unknown'
+  const NATIVE = !!(tg && tg.platform && tg.platform !== 'unknown');
+  const NATIVE_BACK = NATIVE && !!(tg.isVersionAtLeast && tg.isVersionAtLeast('6.1'));
   const qs = new URLSearchParams(location.search);
   const DEMO = qs.get('demo');
   const MONTHS = ['yanvar', 'fevral', 'mart', 'aprel', 'may', 'iyun', 'iyul', 'avgust', 'sentabr', 'oktabr', 'noyabr', 'dekabr'];
@@ -227,12 +230,10 @@
     try { if (tg.isVersionAtLeast('6.9')) tg.setHeaderColor('#044443'); else if (tg.isVersionAtLeast('6.1')) tg.setHeaderColor('secondary_bg_color'); } catch (e) {}
     try { if (tg.isVersionAtLeast('6.1')) tg.setBackgroundColor('secondary_bg_color'); } catch (e) {}
     try {
-      tg.BackButton.onClick(goBack);
-      tg.MainButton.onClick(copyAll);
+      if (NATIVE_BACK) tg.BackButton.onClick(goBack);
+      if (NATIVE) tg.MainButton.onClick(copyAll);
     } catch (e) {}
   }
-
-  load();
 
   // ---------- Ma’lumotni olish ----------
   function load() {
@@ -465,7 +466,7 @@
     const shown = state.showAllPicks ? list : list.slice(0, 6);
 
     let h = '<header class="band"><div class="wrap">' +
-      '<div class="band-top">' + (tg && tg.BackButton ? '' : '<button class="back" data-action="back">‹ Orqaga</button>') + logoHtml() + '</div>' +
+      '<div class="band-top">' + (NATIVE_BACK ? '' : '<button class="back" data-action="back">‹ Orqaga</button>') + logoHtml() + '</div>' +
       '<p class="band-title">To‘lov qilish</p>' +
       '<p class="band-subtitle">' + (c.contractNo ? 'Shartnoma № ' + esc(c.contractNo) : '') + '</p></div></header>';
 
@@ -497,7 +498,7 @@
       h += '<div class="group wrap"><ul class="list plain"><li class="row"><div class="row-main"><div class="row-sub" style="font-size:15px">Rekvizitlar uchun biz bilan bog‘laning.' + (d.support ? '\n' : '') + '</div><div class="row-sub" style="white-space:pre-line">' + linkPhones(esc(d.support || '')) + '</div></div></li></ul></div>';
     }
     if (pay.note) h += '<p class="note wrap">' + esc(pay.note) + '</p>';
-    if (!(tg && tg.MainButton)) h += '<div class="wrap"><button class="btn" data-action="copyall">Hammasini nusxalash</button></div>';
+    if (!NATIVE) h += '<div class="wrap"><button class="btn" data-action="copyall">Hammasini nusxalash</button></div>';
     app.innerHTML = h;
     state.copyAll = allText(details, it, purpose, d);
     state.purpose = purpose;
@@ -528,13 +529,13 @@
   }
 
   function setNative(onPay) {
-    if (!tg) return;
+    if (!NATIVE) return;
     try {
       if (onPay) {
-        tg.BackButton.show();
+        if (NATIVE_BACK) tg.BackButton.show();
         tg.MainButton.setParams({ text: 'Hammasini nusxalash', color: '#0AAFAB', text_color: '#FFFFFF', is_visible: true, is_active: true });
       } else {
-        tg.BackButton.hide();
+        if (NATIVE_BACK) tg.BackButton.hide();
         tg.MainButton.hide();
       }
     } catch (e) {}
@@ -756,6 +757,9 @@
       ]
     };
   }
+
+  // Hamma o‘zgaruvchilar e’lon qilingandan keyin ishga tushiriladi
+  load();
 </script>
 </body>
 </html>
