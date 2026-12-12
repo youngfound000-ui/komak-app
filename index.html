@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#044443">
+<title>Kömak loyihasi</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 118.5 118.8'%3E%3Cpath fill='%230AAFAB' d='M100.5 62.3 L97.7 61 L92.8 59.7 L84.5 59.7 L80.3 60.7 L76 62.3 L69.8 66.3 L66.8 69.3 L64 73 L61.5 78 L60 82.2 L59.3 86.2 L59.3 92.3 L60 96.2 L61.3 100.3 L64.8 106.5 L67.8 110 L68.7 110.2 L69 109.8 L70.8 105 L73.7 100.8 L77.3 97.2 L78.3 96.7 L79.5 95.5 L86 92 L94.8 89.2 L99.5 87 L102.3 84.7 L105 81 L105.8 78.7 L106.7 74 L105.8 69.8 L104.2 65.8ZM5.5 2.8 L2.2 5.3 L0.5 7.2 L0.5 8.2 L0.8 8.7 L1.7 9.2 L3.8 11.5 L5.3 13.8 L6.3 17.3 L6.5 23.3 L5.2 32.2 L4.5 33.7 L3.7 37.7 L2.3 41.7 L1 48.8 L0.5 49.7 L0 54.5 L0 63.5 L0.7 69.8 L3.7 80.5 L8.3 90.2 L11.8 95.3 L18.3 102.8 L20.5 104.5 L21.7 105.8 L26.5 109.3 L33.2 113.2 L40.3 116 L49 118.2 L56.2 118.8 L63.7 118.7 L66.8 118.2 L67.2 117.7 L62.2 113.3 L54.7 105.2 L49 96.5 L48.7 95.3 L45.8 90.5 L43.2 83.7 L42.3 82.3 L41 76.7 L40.2 74.7 L38.5 65.5 L38.3 60 L38.8 49.7 L40.5 42 L42 38.3 L43.7 32.7 L44.3 28.5 L44.3 23.5 L44 21.2 L43 17.7 L41 13.8 L38.3 9.8 L35.5 6.8 L29.5 2.7 L26.3 1.3 L21.3 0.2 L15.8 0.2 L9 1.3ZM113.7 0.5 L112.7 0 L104.3 0 L93.3 1.2 L86.2 3 L80.3 5 L73.8 8.2 L69.7 10.7 L66.3 13.2 L60.8 18.2 L54.7 25.8 L54.5 26.5 L51.2 31.7 L47.8 39.3 L45.5 47.5 L44.5 55.2 L44.5 66 L45.8 72.8 L49 82.3 L51.3 87.3 L52.7 89.3 L53.2 88.8 L53.8 82 L56.5 73.8 L60.8 67.2 L66.7 61.5 L71 58.3 L77.8 54.7 L85.7 51.5 L94.5 49 L100.7 46.5 L103.8 44.8 L108.7 41.3 L112.7 36.7 L115.2 32.8 L117 28.2 L118.5 20.8 L118.5 14.8 L117.7 9.8 L116.7 6.3 L114.3 1.3Z'/%3E%3C/svg%3E">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+  :root {
+    /* Kömak brend ranglari (logodan olingan) */
+    --k-deep: #044443;
+    --k-mid: #0A8684;
+    --k-teal: #0AAFAB;
+    --k-ink: #074544;
+    --k-glow: #C2EBE7;
+
+    --bg: var(--tg-theme-secondary-bg-color, #EEF3F3);
+    --section: var(--tg-theme-section-bg-color, var(--tg-theme-bg-color, #FFFFFF));
+    --text: var(--tg-theme-text-color, #0D1F1E);
+    --hint: var(--tg-theme-hint-color, #7C8C8B);
+    --sec-head: var(--tg-theme-section-header-text-color, #5E7473);
+    --sep: var(--tg-theme-section-separator-color, rgba(120, 140, 140, .22));
+    --late: var(--tg-theme-destructive-text-color, #E04A4A);
+    --accent: var(--k-teal);
+    --paid: var(--k-teal);
+    --part: #E39C12;
+  }
+  /* Faqat brauzerdagi namoyish uchun (?demo&theme=dark) — Telegram'da mavzu o‘zi keladi */
+  html.demo-dark {
+    --tg-theme-secondary-bg-color: #0E1621;
+    --tg-theme-section-bg-color: #17212B;
+    --tg-theme-bg-color: #17212B;
+    --tg-theme-text-color: #F5F5F5;
+    --tg-theme-hint-color: #708499;
+    --tg-theme-section-header-text-color: #8FB3B2;
+    --tg-theme-destructive-text-color: #EC3942;
+    --tg-theme-section-separator-color: #0E1621;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--text); }
+  body {
+    font: 15px/1.4 -apple-system, BlinkMacSystemFont, "SF Pro Text", Roboto, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+    padding-bottom: calc(28px + var(--tg-safe-area-inset-bottom, 0px));
+  }
+  .num { font-variant-numeric: tabular-nums; }
+  .wrap { max-width: 560px; margin: 0 auto; padding: 0 16px; }
+  button { font: inherit; color: inherit; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  /* ---------- Brend sarlavha ---------- */
+  .band {
+    color: #fff;
+    background:
+      radial-gradient(130% 70% at 50% 135%, rgba(194, 235, 231, .55), rgba(194, 235, 231, 0) 62%),
+      linear-gradient(170deg, var(--k-deep) 0%, #06615D 48%, var(--k-mid) 100%);
+    border-radius: 0 0 28px 28px;
+    padding: calc(14px + var(--tg-content-safe-area-inset-top, 0px)) 0 22px;
+  }
+  .logo { display: flex; align-items: center; gap: 10px; }
+  .logo-mark { width: 34px; height: 34px; color: #fff; flex: none; }
+  .logo-mark svg, .logo-word { display: block; width: 100%; height: 100%; }
+  .logo-text { display: inline-flex; flex-direction: column; align-items: center; color: #fff; }
+  .logo-word { width: 74px; height: auto; }
+  .logo-sub { font-size: 8.5px; letter-spacing: .38em; margin: 2px -.38em 0 0; font-weight: 500; opacity: .9; }
+  .chips { display: flex; gap: 8px; overflow-x: auto; margin: 16px -16px 0; padding: 0 16px 2px; scrollbar-width: none; }
+  .chips::-webkit-scrollbar { display: none; }
+  .chip {
+    flex: none; border: 0; border-radius: 999px; padding: 7px 13px; font-size: 14px; cursor: pointer;
+    background: rgba(255, 255, 255, .14); color: #fff;
+  }
+  .chip[aria-selected="true"] { background: #fff; color: var(--k-ink); font-weight: 600; }
+  .hello { margin: 18px 0 0; font-size: 15px; color: rgba(255, 255, 255, .78); }
+  .band-label { margin: 10px 0 0; font-size: 15px; color: rgba(255, 255, 255, .9); }
+  .band-sum { margin: 2px 0 0; font-size: 38px; line-height: 1.08; font-weight: 700; letter-spacing: -.02em; }
+  .band-sum .cur { font-size: 20px; font-weight: 600; letter-spacing: 0; }
+  .band-sum.small { font-size: 26px; line-height: 1.2; }
+  .pill { display: inline-block; margin-top: 10px; padding: 4px 10px; border-radius: 999px; font-size: 13px; font-weight: 600; }
+  .pill.late { background: #E5484D; color: #fff; }
+  .pill.soft { background: rgba(255, 255, 255, .16); color: #fff; }
+  .band-btn {
+    display: block; width: 100%; margin-top: 18px; border: 0; border-radius: 14px; padding: 14px;
+    background: #fff; color: var(--k-ink); font-size: 16px; font-weight: 650; cursor: pointer;
+  }
+  .band-top { display: flex; align-items: center; gap: 10px; }
+  .back { border: 0; background: rgba(255, 255, 255, .14); color: #fff; border-radius: 999px; padding: 6px 12px 6px 9px; font-size: 14px; cursor: pointer; }
+  .band-title { margin: 16px 0 0; font-size: 24px; font-weight: 700; letter-spacing: -.01em; }
+  .band-subtitle { margin: 2px 0 0; font-size: 14px; color: rgba(255, 255, 255, .78); }
+
+  /* ---------- Bo‘limlar ---------- */
+  .group { margin-top: 20px; }
+  .sec-h { margin: 0; padding: 0 16px 7px; font-size: 13px; font-weight: 500; color: var(--sec-head); }
+  .list { list-style: none; margin: 0; padding: 0; background: var(--section); border-radius: 14px; overflow: hidden; }
+  .row { display: flex; align-items: center; gap: 12px; padding: 11px 16px; position: relative; }
+  .row + .row::before { content: ""; position: absolute; top: 0; left: 38px; right: 0; border-top: 1px solid var(--sep); }
+  .list.plain .row + .row::before { left: 16px; }
+  .row-main { flex: 1; min-width: 0; }
+  .row-title { font-size: 16px; }
+  .row-sub { font-size: 13px; color: var(--hint); margin-top: 1px; }
+  .row-sub.is-late { color: var(--late); }
+  .row-sub.is-next { color: var(--accent); }
+  .row-amt { font-size: 16px; font-weight: 600; text-align: right; white-space: nowrap; }
+  .row-key { color: var(--hint); flex: 1; }
+  .row-val { text-align: right; max-width: 62%; overflow-wrap: anywhere; font-weight: 500; }
+  .row-val.is-late { color: var(--late); }
+  .row.total .row-title, .row.total .row-amt { font-weight: 650; }
+  .dot { flex: none; width: 10px; height: 10px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--hint); }
+  .dot.paid { background: var(--paid); box-shadow: none; }
+  .dot.overdue { background: var(--late); box-shadow: none; }
+  .dot.partial { background: var(--part); box-shadow: none; }
+  .dot.next { box-shadow: inset 0 0 0 2.5px var(--accent); }
+  .row.flash { animation: flash 1.2s ease-out; }
+  @keyframes flash { from { background: color-mix(in srgb, var(--accent) 22%, transparent); } }
+
+  /* ---------- To‘lov yo‘lagi ---------- */
+  .track-box { margin-top: 22px; }
+  .track-cap { margin: 0 0 9px; font-size: 14px; color: var(--hint); }
+  .track-cap b { color: var(--text); font-weight: 600; }
+  .track { display: grid; gap: 4px; }
+  .cell {
+    aspect-ratio: 1 / 1.25; border: 0; padding: 0; border-radius: 4px; cursor: pointer;
+    background: transparent; box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--hint) 50%, transparent);
+  }
+  .track.anim .cell { animation: fill .32s ease-out backwards; }
+  .cell.paid { background: var(--paid); box-shadow: none; }
+  .cell.overdue { background: var(--late); box-shadow: none; }
+  .cell.partial { background: linear-gradient(to top, var(--part) var(--p, 50%), transparent var(--p, 50%)); box-shadow: inset 0 0 0 1.5px var(--part); }
+  .cell.next { box-shadow: inset 0 0 0 2px var(--accent); }
+  @keyframes fill { from { opacity: 0; transform: scaleY(.4); } }
+  .track-ends { display: flex; justify-content: space-between; gap: 12px; margin-top: 7px; font-size: 13px; color: var(--hint); }
+  .track-ends span { white-space: nowrap; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 10px; font-size: 13px; color: var(--hint); }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .legend i { width: 10px; height: 12px; border-radius: 3px; display: inline-block; }
+
+  .seg {
+    display: flex; margin-top: 24px; padding: 2px; border-radius: 10px;
+    background: color-mix(in srgb, var(--hint) 18%, transparent);
+  }
+  .seg button { flex: 1; border: 0; background: transparent; padding: 7px 4px; border-radius: 8px; font-size: 14px; font-weight: 500; cursor: pointer; }
+  .seg button[aria-selected="true"] { background: var(--section); box-shadow: 0 1px 2px rgba(0, 0, 0, .12); }
+
+  /* ---------- To‘lov qilish ---------- */
+  .pick { width: 100%; border: 0; background: transparent; text-align: left; cursor: pointer; }
+  .radio { flex: none; width: 20px; height: 20px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--hint); }
+  .pick[aria-checked="true"] .radio { box-shadow: inset 0 0 0 6px var(--accent); }
+  .list.picks li + li .row::before { content: ""; position: absolute; top: 0; left: 48px; right: 0; border-top: 1px solid var(--sep); }
+  .copy {
+    flex: none; border: 0; background: color-mix(in srgb, var(--accent) 12%, transparent); color: var(--accent);
+    border-radius: 9px; width: 34px; height: 34px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+  }
+  .copy svg { width: 18px; height: 18px; }
+  .copy-text { border: 0; background: transparent; color: var(--accent); font-weight: 600; font-size: 14px; padding: 0; cursor: pointer; }
+  .purpose { padding: 13px 16px 14px; }
+  .purpose-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+  .purpose-head span { color: var(--hint); font-size: 13px; }
+  .purpose-text { font-size: 15px; line-height: 1.45; user-select: all; -webkit-user-select: all; }
+  .amount-big { font-size: 24px; font-weight: 700; }
+  .req-val { font-size: 16px; overflow-wrap: anywhere; }
+  .req-val.long { font-size: 14.5px; letter-spacing: -.01em; }
+  .note { margin: 10px 16px 0; font-size: 13px; color: var(--hint); }
+  .btn {
+    display: block; width: 100%; border: 0; border-radius: 14px; padding: 14px; margin-top: 18px;
+    background: var(--accent); color: #fff; font-size: 16px; font-weight: 650; cursor: pointer;
+  }
+  .btn.ghost { background: var(--section); color: var(--accent); font-weight: 500; }
+  .toast {
+    position: fixed; left: 50%; bottom: calc(24px + var(--tg-safe-area-inset-bottom, 0px)); transform: translate(-50%, 20px);
+    background: rgba(20, 32, 32, .92); color: #fff; padding: 10px 16px; border-radius: 12px; font-size: 14px;
+    opacity: 0; transition: opacity .2s, transform .2s; pointer-events: none; z-index: 10;
+  }
+  .toast.on { opacity: 1; transform: translate(-50%, 0); }
+
+  /* ---------- Pastki qism ---------- */
+  .foot { margin-top: 26px; text-align: center; color: var(--hint); font-size: 13px; }
+  .foot p { margin: 0 0 6px; white-space: pre-line; }
+  .foot a { color: var(--accent); text-decoration: none; }
+
+  /* ---------- Holat ekranlari ---------- */
+  .state { min-height: 64vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 28px; }
+  .state svg { width: 52px; height: 52px; color: var(--accent); }
+  .state h1 { font-size: 20px; margin: 16px 0 6px; font-weight: 650; }
+  .state p { margin: 0 0 4px; color: var(--hint); max-width: 34ch; white-space: pre-line; }
+  .state p a { color: var(--accent); text-decoration: none; }
+  .state .btn { max-width: 300px; }
+
+  .sk { background: color-mix(in srgb, var(--hint) 22%, transparent); border-radius: 8px; animation: pulse 1.2s ease-in-out infinite; }
+  .band .sk { background: rgba(255, 255, 255, .18); }
+  @keyframes pulse { 50% { opacity: .45; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .track.anim .cell, .row.flash, .sk { animation: none; }
+    .toast { transition: none; }
+  }
+</style>
+</head>
+<body>
+<main id="app" aria-live="polite"></main>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+  // ================== SOZLAMA ==================
+  // Code.gs dagi WEB_APP_URL bilan bir xil manzil (".../exec" bilan tugaydi)
+  const API_URL = 'https://script.google.com/macros/s/AKfycbwX7G0LEvawSDeLg4BgPT_premxzDDaONMNyt9YFtEX8Q0cjq1yXDJUbmQvjF170CCHGg/exec';
+  // =============================================
+
+  const tg = window.Telegram && window.Telegram.WebApp;
+  const qs = new URLSearchParams(location.search);
+  const DEMO = qs.get('demo');
+  const MONTHS = ['yanvar', 'fevral', 'mart', 'aprel', 'may', 'iyun', 'iyul', 'avgust', 'sentabr', 'oktabr', 'noyabr', 'dekabr'];
+  const LOGO_MARK = '<svg viewBox="0 0 118.5 118.8" aria-hidden="true"><path fill="currentColor" d="M100.5 62.3 L97.7 61 L92.8 59.7 L84.5 59.7 L80.3 60.7 L76 62.3 L69.8 66.3 L66.8 69.3 L64 73 L61.5 78 L60 82.2 L59.3 86.2 L59.3 92.3 L60 96.2 L61.3 100.3 L64.8 106.5 L67.8 110 L68.7 110.2 L69 109.8 L70.8 105 L73.7 100.8 L77.3 97.2 L78.3 96.7 L79.5 95.5 L86 92 L94.8 89.2 L99.5 87 L102.3 84.7 L105 81 L105.8 78.7 L106.7 74 L105.8 69.8 L104.2 65.8ZM5.5 2.8 L2.2 5.3 L0.5 7.2 L0.5 8.2 L0.8 8.7 L1.7 9.2 L3.8 11.5 L5.3 13.8 L6.3 17.3 L6.5 23.3 L5.2 32.2 L4.5 33.7 L3.7 37.7 L2.3 41.7 L1 48.8 L0.5 49.7 L0 54.5 L0 63.5 L0.7 69.8 L3.7 80.5 L8.3 90.2 L11.8 95.3 L18.3 102.8 L20.5 104.5 L21.7 105.8 L26.5 109.3 L33.2 113.2 L40.3 116 L49 118.2 L56.2 118.8 L63.7 118.7 L66.8 118.2 L67.2 117.7 L62.2 113.3 L54.7 105.2 L49 96.5 L48.7 95.3 L45.8 90.5 L43.2 83.7 L42.3 82.3 L41 76.7 L40.2 74.7 L38.5 65.5 L38.3 60 L38.8 49.7 L40.5 42 L42 38.3 L43.7 32.7 L44.3 28.5 L44.3 23.5 L44 21.2 L43 17.7 L41 13.8 L38.3 9.8 L35.5 6.8 L29.5 2.7 L26.3 1.3 L21.3 0.2 L15.8 0.2 L9 1.3ZM113.7 0.5 L112.7 0 L104.3 0 L93.3 1.2 L86.2 3 L80.3 5 L73.8 8.2 L69.7 10.7 L66.3 13.2 L60.8 18.2 L54.7 25.8 L54.5 26.5 L51.2 31.7 L47.8 39.3 L45.5 47.5 L44.5 55.2 L44.5 66 L45.8 72.8 L49 82.3 L51.3 87.3 L52.7 89.3 L53.2 88.8 L53.8 82 L56.5 73.8 L60.8 67.2 L66.7 61.5 L71 58.3 L77.8 54.7 L85.7 51.5 L94.5 49 L100.7 46.5 L103.8 44.8 L108.7 41.3 L112.7 36.7 L115.2 32.8 L117 28.2 L118.5 20.8 L118.5 14.8 L117.7 9.8 L116.7 6.3 L114.3 1.3Z"/></svg>';
+  const LOGO_WORD = '<svg class="logo-word" viewBox="0 0 262.5 71.3" role="img" aria-label="kömak"><path fill="currentColor" fill-rule="evenodd" d="M173.3 32.2 L173.2 33 L173.8 34 L175.2 34 L176 33.5 L177.8 33.2 L179.8 32.3 L183.7 31.7 L188.7 31.7 L191 32.7 L193.3 35 L194.3 37.5 L194.5 43.7 L194.3 44.2 L193.5 44.8 L192.3 44.7 L189 45 L187 45.5 L184.8 45.7 L182.5 46.5 L181.2 46.7 L176.5 48.8 L173.3 51.3 L171.5 53.8 L171.2 55 L170.7 55.7 L170.3 56.8 L170.2 59.5 L170.3 61.8 L171.3 65 L172 66.3 L173.3 67.8 L175.2 69.3 L178 70.7 L180.5 71.2 L183.8 71.2 L186.2 70.7 L187.8 69.8 L189.2 69.5 L191.3 67.8 L193 66.2 L193.5 65.3 L194.3 65.2 L194.7 65.5 L194.7 68.5 L195 69.2 L196.8 70.7 L200.5 71 L204.7 70.8 L205.5 70.5 L207 70.5 L208 70 L209.8 69.7 L210.2 69.3 L210.2 68.8 L209.7 68.3 L207.5 67.8 L206.8 67.5 L206.5 67 L206.5 39 L206 35.3 L205.3 34.2 L205 32.5 L203.7 30.5 L201.5 28.5 L198 26.7 L193.7 25.8 L188.5 25.8 L183.8 26.7 L180.3 27.8 L179.3 28.5 L178.2 28.8 L174.8 30.8ZM193.7 47 L194.3 47.7 L194.5 48.3 L194.3 62.2 L194 62.8 L192 64.5 L190 65.2 L187 65.3 L185.3 64.3 L184 63 L183.2 61.7 L182.5 59.3 L182.3 57 L182.5 55.3 L183.2 53.3 L184.5 50.8 L187.8 48.3 L189.8 47.5 L192.3 47ZM93.5 30.7 L93.5 31.5 L94 32 L97.8 33.5 L98.5 34.3 L98.5 65.8 L98.3 66.8 L97.8 67.7 L94.8 68.3 L94.2 68.8 L94 69.7 L94.5 70.3 L114.8 70.3 L115.3 69.8 L115.3 69 L115 68.7 L111.3 67.5 L110.7 66.7 L110.5 65.7 L110.7 36.3 L111 35.2 L113.3 33.7 L114.8 33.3 L116 32.7 L118.5 32.3 L121.7 32.7 L123 33.5 L124 34.5 L125.2 39.2 L125.3 66.3 L125.2 67 L124.7 67.5 L122 68.5 L121.5 69 L121.7 70.2 L141 70.3 L141.8 69.8 L142 69.3 L141.5 68.7 L138.2 67.5 L137.3 66.3 L137.5 41.3 L137.2 39.7 L137.2 35.8 L137.3 35.2 L137.8 34.7 L140 33.5 L143.3 32.5 L146 32.3 L148.7 32.8 L150.3 34.5 L151.3 37.2 L151.7 40 L151.7 66.5 L151.3 67.2 L150.5 67.8 L148.3 68.7 L148 69 L148 69.8 L148.5 70.3 L167.7 70.3 L168.5 69.7 L168.2 68.7 L165.7 67.8 L165 67.8 L164 66.8 L163.8 38.2 L163.3 36.3 L163.2 34.2 L162.2 31.3 L159.8 28.3 L157.8 27 L156.7 26.5 L153.7 25.8 L149.8 25.8 L146 26.7 L144.2 27.7 L143 28 L141.5 29 L137.2 33.3 L136.7 33.3 L136.3 33 L135.8 31.7 L134.5 29.5 L132.7 27.7 L132 27.5 L130.8 26.7 L127.3 25.8 L123.3 25.8 L119.8 26.7 L117.3 27.8 L115.3 29.2 L111.2 33.2 L110.7 33.2 L110.3 32.7 L110.3 27.8 L109.2 26.5 L108.5 26.2 L107 26.2 L101 27.8 L99.2 28.7 L97.3 29 L96 29.7 L94.7 29.8ZM74.5 25.8 L68.2 25.7 L65.8 26 L61.3 27.3 L58.3 28.8 L55.3 31 L51.8 34.8 L50.5 37.2 L50.3 38 L49.2 40.3 L48.3 44.2 L48 51 L48.5 55.5 L49.5 59.2 L50.5 61.5 L52.3 64.3 L54.7 66.8 L57 68.5 L61.2 70.3 L65.5 71.2 L69.5 71.3 L74.5 70.7 L78.2 69.5 L82 67.3 L83.7 66.2 L86.5 63.2 L88.2 60.5 L90 56.2 L91 51.5 L91 43.5 L90.3 41.5 L90 38.8 L88 34.3 L85.2 30.7 L81.5 28 L80.3 27.7 L78.5 26.7 L76 26.3ZM69.2 27.8 L70.3 27.8 L71.7 28.2 L72.5 28.7 L74 30.2 L75.3 32.7 L75.5 33.8 L76.2 35 L77 40.7 L77.3 45.2 L77.3 53.3 L76.8 59 L76.2 62.3 L74.8 65.8 L74.2 66.8 L72.2 68.5 L70.2 69.2 L68 68.8 L66.5 68 L64.7 66 L63.8 64.3 L63 61.8 L62.2 58 L61.7 48.7 L61.8 41.7 L62.2 38.3 L63.3 33.2 L64.7 30.7 L65.8 29.3 L67.7 28.2ZM76.7 8.2 L74.7 9 L73.2 10.7 L72 13.2 L71.8 16 L72.3 18.2 L73.8 20.2 L76.2 21 L78.3 21 L80.7 20 L82.2 18.2 L83.2 15.3 L83.2 12.5 L82.5 10.5 L81.2 9 L79.3 8.2ZM63.7 8.2 L61.2 8.2 L59 8.8 L57.2 10.7 L56.3 12.5 L56 13.8 L56 16.2 L56.3 18 L57.5 19.8 L58.7 20.7 L60 21 L61.7 21 L63.8 20.5 L64.8 19.8 L65.8 18.7 L67 16.3 L67.2 12.3 L66.7 10.7 L65 8.8ZM0.8 3.7 L0 4.7 L0.5 5.7 L4.5 7 L5.2 7.8 L5.2 66.7 L4.2 67.7 L0.7 68.7 L0.2 69.2 L0.3 70 L0.7 70.3 L21.5 70.3 L22 69.7 L22 69.2 L21.5 68.7 L18.2 67.7 L17.3 66.8 L17 55 L17.5 54 L18.8 52.8 L19.3 52 L22.5 48.8 L23 48.8 L24.3 51 L24.5 51.8 L25.3 53.2 L27.5 58.2 L28.3 59.3 L28.5 60.3 L30.2 63.3 L31.3 66.2 L31.3 67.2 L30.8 67.7 L28.7 68.5 L28 68.5 L27.3 69 L27.3 69.7 L27.7 70.2 L49.7 70.3 L50.2 69.8 L50.2 69 L49.7 68.5 L46.8 67.7 L45.5 66.7 L44 63.5 L43.5 63 L38.3 53.3 L38 52.3 L37.3 51.5 L35 46.7 L34.3 45.8 L33.7 44.2 L33.2 43.7 L32.2 41.3 L31.3 40.2 L31.5 39 L39.7 30.8 L41 30 L45.5 28.8 L46 28.2 L45.8 27.5 L45 27 L43 27.2 L42 26.8 L40.8 27.2 L28.8 27 L28 27.3 L27.7 27.8 L27.7 28.3 L28 28.7 L29.2 29.2 L33.2 30 L33.8 30.5 L33.8 31.2 L17.8 50.3 L17.3 50.3 L17 50 L17.3 42.5 L17.3 2 L16 0.5 L15.3 0.2 L13.5 0.2 L11.5 0.5 L9.5 1.3 L5.8 2.2 L5 2.7 L3.7 2.8 L2.2 3.5ZM212.7 3.8 L212.2 4.7 L212.8 5.7 L215.5 6.7 L216.7 6.8 L217.3 8.2 L217.3 66.5 L216.5 67.7 L215.2 67.8 L212.5 68.8 L212.5 70 L213 70.3 L233.7 70.3 L234.2 69.8 L234.2 69.2 L233.8 68.8 L230 67.5 L229.3 66.5 L229.2 54.8 L231.7 51.8 L234.5 49 L235.2 49 L235.7 49.5 L237.5 53.2 L240.3 59.7 L243.7 66.3 L243.7 67.2 L243.2 67.7 L240.3 68.5 L239.5 69.2 L240 70.2 L262.2 70.2 L262.5 69.7 L262.3 68.8 L258.3 67.3 L257.5 66.3 L257.2 65.3 L255.5 62.8 L255.2 61.7 L254.3 60.7 L252.8 57.3 L248.7 50 L244.8 42.3 L243.3 40.2 L243.5 39.5 L252 30.7 L253.2 30 L254.5 29.8 L256 29.2 L257.7 28.8 L258 28.3 L258 27.5 L257.3 27 L242.3 27 L240 27.3 L239.7 27.8 L240 28.7 L241.2 29.2 L245.3 30 L246 30.5 L246 31.3 L242.5 35.2 L242.2 36 L233.7 45.8 L231.2 49.2 L229.7 50.5 L229.2 49.7 L229.2 1.5 L227.3 0.2 L226 0 L223 0.7 L221.2 1.5 L219.7 1.7 L218.3 2.3 L216.3 2.7 L214.3 3.5Z"/></svg>';
+  const app = document.getElementById('app');
+  const state = { data: null, contract: 0, tab: 'schedule', view: 'main', pick: 0, showAll: false, showAllPicks: false, animate: false, tries: 0 };
+
+  if (DEMO && qs.get('theme') === 'dark') document.documentElement.classList.add('demo-dark');
+
+  if (tg) {
+    tg.ready();
+    try { tg.expand(); } catch (e) {}
+    try { if (tg.isVersionAtLeast('7.7')) tg.disableVerticalSwipes(); } catch (e) {}
+    try { if (tg.isVersionAtLeast('6.9')) tg.setHeaderColor('#044443'); else if (tg.isVersionAtLeast('6.1')) tg.setHeaderColor('secondary_bg_color'); } catch (e) {}
+    try { if (tg.isVersionAtLeast('6.1')) tg.setBackgroundColor('secondary_bg_color'); } catch (e) {}
+    try {
+      tg.BackButton.onClick(goBack);
+      tg.MainButton.onClick(copyAll);
+    } catch (e) {}
+  }
+
+  load();
+
+  // ---------- Ma’lumotni olish ----------
+  function load() {
+    renderSkeleton();
+    if (DEMO) { setTimeout(function () { show(demoData(DEMO)); }, 350); return; }
+    const initData = tg && tg.initData;
+    if (!initData) { show({ status: 'outside' }); return; }
+    if (!/^https:\/\/script\.google\.com\/.+\/exec$/.test(API_URL)) { show({ status: 'config' }); return; }
+    request(initData).then(show).catch(function () { show({ status: 'error' }); });
+  }
+
+  function request(initData) {
+    const ctrl = window.AbortController ? new AbortController() : null;
+    const timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 30000);
+    return fetch(API_URL, { method: 'POST', body: JSON.stringify({ action: 'data', initData: initData }), signal: ctrl ? ctrl.signal : undefined })
+      .then(function (r) { clearTimeout(timer); return r.json(); });
+  }
+
+  function show(d) {
+    state.data = d;
+    if (state.contract >= ((d.contracts || []).length)) state.contract = 0;
+    if (d.status === 'ok') { state.tries = 0; state.animate = true; state.view = 'main'; render(); return; }
+    setNative(false);
+    renderState(d);
+  }
+
+  function render() {
+    if (state.view === 'pay') renderPay(); else renderMain();
+    state.animate = false;
+  }
+
+  // ---------- Bosh ekran ----------
+  function renderMain() {
+    const d = state.data;
+    const c = d.contracts[state.contract];
+    let h = '<header class="band"><div class="wrap">' + logoHtml() + chipsHtml(d) + bandHtml(c, d) + '</div></header>';
+    h += '<div class="wrap">' + factsHtml(c, d) + trackHtml(c) + '</div>';
+    if (c.totalDebt > 0 && c.next) {
+      h += '<div class="group wrap"><ul class="list plain"><li class="row"><div class="row-main">' +
+        '<div class="row-title">Keyingi to‘lov</div><div class="row-sub">' + esc(dateLong(c.next.date)) + ', ' + esc(daysText(c.next.daysLeft)) + '</div>' +
+        '</div><div class="row-amt num">' + money(c.next.amount) + '</div></li></ul></div>';
+    }
+    h += '<div class="wrap"><div class="seg" role="tablist" aria-label="Bo‘limlar">' +
+      tabBtn('schedule', 'Grafik') + tabBtn('payments', 'To‘lovlar') + tabBtn('contract', 'Shartnoma') + '</div></div>';
+    h += tabHtml(c, d);
+    h += footHtml(d);
+    app.innerHTML = h;
+    setNative(false);
+  }
+
+  function logoHtml() {
+    return '<div class="logo"><span class="logo-mark">' + LOGO_MARK + '</span><span class="logo-text">' + LOGO_WORD + '<span class="logo-sub">LOYIHASI</span></span></div>';
+  }
+
+  function chipsHtml(d) {
+    if (d.contracts.length < 2) return '';
+    let h = '<div class="chips" role="tablist" aria-label="Shartnomalar">';
+    d.contracts.forEach(function (k, i) {
+      h += '<button class="chip" role="tab" data-contract="' + i + '" aria-selected="' + (i === state.contract) + '">№ ' + esc(k.contractNo || String(i + 1)) + '</button>';
+    });
+    return h + '</div>';
+  }
+
+  function bandHtml(c, d) {
+    const firstName = (tg && tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.first_name) || d.firstName || '';
+    const cur = ' <span class="cur">' + esc(d.currency || 'so‘m') + '</span>';
+    let h = '<p class="hello">' + (firstName ? 'Assalomu alaykum, ' + esc(firstName) : 'Assalomu alaykum') + '</p>';
+    const canPay = unpaid(c).length > 0;
+    if (!c.loan && !c.paid && !c.balance) {
+      return h + '<p class="band-label">Holat</p><p class="band-sum small">Ma’lumot hali kiritilmagan</p>';
+    }
+    if (c.balance <= 0 && c.totalDebt <= 0) {
+      return h + '<p class="band-label">Holat</p><p class="band-sum small">Qarz to‘liq to‘langan</p>';
+    }
+    if (c.totalDebt > 0) {
+      h += '<p class="band-label">Hozir to‘lashingiz kerak</p><p class="band-sum num">' + money(c.totalDebt) + cur + '</p>';
+      if (c.lateDays > 0) h += '<span class="pill late">' + c.lateDays + ' kun kechikkan</span>';
+    } else if (c.next) {
+      h += '<p class="band-label">Keyingi to‘lov ' + esc(dateLong(c.next.date, true)) + '</p><p class="band-sum num">' + money(c.next.amount) + cur + '</p>' +
+        '<span class="pill soft">' + esc(c.next.daysLeft === 0 ? 'Bugun to‘lash kerak' : capital(daysText(c.next.daysLeft))) + '</span>';
+    } else {
+      h += '<p class="band-label">Asosiy qarz qoldig‘i</p><p class="band-sum num">' + money(c.balance) + cur + '</p>';
+    }
+    if (canPay) h += '<button class="band-btn" data-action="pay">To‘lov qilish</button>';
+    return h;
+  }
+
+  function factsHtml(c, d) {
+    if (!c.loan && !c.paid && !c.balance) return '';
+    const cur = ' ' + (d.currency || 'so‘m');
+    const rows = [];
+    if (c.overdue > 0) rows.push(['Muddati o‘tgan asosiy qarz', money(c.overdue) + cur, true]);
+    if (c.penalty > 0) rows.push(['Penya', money(c.penalty) + cur, true]);
+    rows.push(['Asosiy qarz qoldig‘i', money(c.balance) + cur]);
+    rows.push(['To‘langan', money(c.paid) + cur]);
+    if (c.totalDebt <= 0 && c.balance > 0) rows.unshift(['Muddati o‘tgan qarz', 'yo‘q']);
+    return '<div class="group"><ul class="list plain">' + rows.map(function (r) {
+      return '<li class="row"><span class="row-key">' + esc(r[0]) + '</span><span class="row-val num' + (r[2] ? ' is-late' : '') + '">' + esc(r[1]) + '</span></li>';
+    }).join('') + '</ul></div>';
+  }
+
+  function trackHtml(c) {
+    const s = c.schedule || [];
+    if (!s.length) return '';
+    const paidCount = s.filter(function (x) { return x.status === 'paid'; }).length;
+    const cols = s.length <= 18 ? s.length : Math.ceil(s.length / Math.ceil(s.length / 18));
+    const maxW = cols * 24 + (cols - 1) * 4;
+    const present = {};
+    s.forEach(function (x) { present[x.status] = true; });
+    const legend = [
+      ['paid', 'to‘langan', 'background:var(--paid)'],
+      ['overdue', 'muddati o‘tgan', 'background:var(--late)'],
+      ['partial', 'qisman', 'background:var(--part)'],
+      ['pending', 'kutilmoqda', 'box-shadow:inset 0 0 0 1.5px var(--hint)']
+    ].filter(function (x) { return present[x[0]]; })
+      .map(function (x) { return '<span><i style="' + x[2] + '"></i>' + x[1] + '</span>'; }).join('');
+    let cells = '';
+    s.forEach(function (it, i) {
+      let style = 'animation-delay:' + (i * 14) + 'ms';
+      if (it.status === 'partial') style += ';--p:' + Math.round(100 * it.paid / it.amount) + '%';
+      cells += '<button class="cell ' + it.status + (it.next ? ' next' : '') + '" style="' + style + '" data-goto="' + i + '" aria-label="' +
+        esc(dateLong(it.date) + ': ' + statusWord(it)) + '"></button>';
+    });
+    return '<div class="track-box">' +
+      '<p class="track-cap"><b class="num">' + s.length + ' ta</b> to‘lovdan <b class="num">' + paidCount + ' tasi</b> to‘langan</p>' +
+      '<div style="max-width:' + Math.max(maxW, 260) + 'px">' +
+      '<div class="track' + (state.animate ? ' anim' : '') + '" style="grid-template-columns:repeat(' + cols + ',1fr);max-width:' + maxW + 'px">' + cells + '</div>' +
+      '<div class="track-ends"><span>' + esc(monthYear(s[0].date)) + '</span><span>' + esc(monthYear(s[s.length - 1].date)) + '</span></div>' +
+      '</div><div class="legend">' + legend + '</div></div>';
+  }
+
+  function tabBtn(id, label) {
+    return '<button role="tab" data-tab="' + id + '" aria-selected="' + (state.tab === id) + '">' + label + '</button>';
+  }
+
+  function tabHtml(c, d) {
+    if (state.tab === 'payments') return paymentsHtml(c);
+    if (state.tab === 'contract') return contractHtml(c, d);
+    return scheduleHtml(c);
+  }
+
+  function scheduleHtml(c) {
+    const s = c.schedule || [];
+    if (!s.length) return emptyGroup('To‘lov grafigi hali kiritilmagan.');
+    let next = -1;
+    s.forEach(function (it, i) { if (next < 0 && (it.next || it.today)) next = i; });
+    const limit = (!state.showAll && next >= 0 && next + 3 < s.length) ? next + 3 : s.length;
+    const shown = s.slice(0, limit).map(function (it, i) { return Object.assign({ i: i }, it); });
+    let h = groupByYear(shown, function (it, i) {
+      return '<li class="row" id="i-' + i + '"><span class="dot ' + it.status + (it.next ? ' next' : '') + '"></span>' +
+        '<div class="row-main"><div class="row-title">' + esc(dayMonth(it.date)) + '</div>' + rowSub(it) + '</div>' +
+        '<div class="row-amt num">' + money(it.amount) + '</div></li>';
+    });
+    if (limit < s.length) h += '<div class="wrap"><button class="btn ghost" data-action="more">Yana ' + (s.length - limit) + ' ta to‘lovni ko‘rsatish</button></div>';
+    return h;
+  }
+
+  function rowSub(it) {
+    let t = '', cls = '';
+    if (it.status === 'paid') t = it.lateDays > 0 ? 'To‘langan, ' + it.lateDays + ' kun kechikib' : 'To‘langan';
+    else if (it.status === 'overdue') { t = 'Muddati o‘tgan, ' + it.overdueDays + ' kun' + (it.paid > 0 ? ', qoldi ' + money(it.rest) : ''); cls = ' is-late'; }
+    else if (it.status === 'partial') t = 'Qisman to‘langan, qoldi ' + money(it.rest);
+    if (it.today) { t = 'Bugun to‘lash kerak'; cls = ' is-next'; }
+    else if (it.next && it.status !== 'partial') { t = 'Navbatdagi to‘lov'; cls = ' is-next'; }
+    return t ? '<div class="row-sub' + cls + '">' + t + '</div>' : '';
+  }
+
+  function paymentsHtml(c) {
+    const p = c.payments || [];
+    if (!p.length) return emptyGroup('Hali to‘lov qilinmagan.');
+    let h = '<div class="group wrap"><ul class="list plain"><li class="row total"><div class="row-main"><div class="row-title">Jami to‘langan</div></div>' +
+      '<div class="row-amt num">' + money(c.paymentsTotal) + '</div></li></ul></div>';
+    h += groupByYear(p.slice().reverse(), function (it) {
+      return '<li class="row"><div class="row-main"><div class="row-title">' + esc(dayMonth(it.date)) + '</div></div>' +
+        '<div class="row-amt num">' + money(it.amount) + '</div></li>';
+    }, true);
+    return h;
+  }
+
+  function contractHtml(c, d) {
+    const s = c.schedule || [];
+    const cur = ' ' + (d.currency || 'so‘m');
+    const rows = [['Shartnoma raqami', c.contractNo || '—'], ['Shartnoma sanasi', c.contractDate ? dateLong(c.contractDate) : '—']];
+    if (c.pinfl) rows.push(['PINFL/STIR', c.pinfl]);
+    if (c.org) rows.push(['Tashkilot', c.org]);
+    if (d.name) rows.push(['Loyiha tashabbuskori', d.name]);
+    rows.push(['Qarz miqdori', money(c.loan) + cur], ['To‘langan', money(c.paid) + cur], ['Asosiy qarz qoldig‘i', money(c.balance) + cur]);
+    if (s.length) rows.push(['To‘lovlar soni', s.length + ' ta'], ['Oxirgi to‘lov', dateLong(s[s.length - 1].date)]);
+    return '<div class="group wrap"><ul class="list plain">' + rows.map(function (r) {
+      return '<li class="row"><span class="row-key">' + esc(r[0]) + '</span><span class="row-val">' + esc(r[1]) + '</span></li>';
+    }).join('') + '</ul></div>';
+  }
+
+  function footHtml(d) {
+    return '<footer class="foot wrap"><p>' + esc(dateLong(d.reportDate)) + ' holatiga</p>' +
+      (d.support ? '<p>' + linkPhones(esc(d.support)) + '</p>' : '') +
+      '<button class="btn ghost" data-action="reload" style="width:auto;display:inline-block;padding:10px 18px">Yangilash</button></footer>';
+  }
+
+  // ---------- To‘lov qilish ekrani ----------
+  function unpaid(c) {
+    return (c.schedule || []).map(function (it, i) { return Object.assign({ i: i }, it); })
+      .filter(function (it) { return it.status !== 'paid' && it.rest > 0; });
+  }
+
+  function openPay() {
+    state.view = 'pay';
+    state.pick = 0;            // eng eski to‘lanmagan oy (muddati o‘tgani birinchi)
+    state.showAllPicks = false;
+    render();
+    window.scrollTo(0, 0);
+  }
+
+  function goBack() {
+    state.view = 'main';
+    render();
+    window.scrollTo(0, 0);
+  }
+
+  function renderPay() {
+    const d = state.data;
+    const c = d.contracts[state.contract];
+    const list = unpaid(c);
+    if (!list.length) { goBack(); return; }
+    if (state.pick >= list.length) state.pick = 0;
+    const it = list[state.pick];
+    const cur = ' ' + (d.currency || 'so‘m');
+    const pay = d.payment || {};
+    const purpose = purposeText(pay.template, c, it.date);
+    const shown = state.showAllPicks ? list : list.slice(0, 6);
+
+    let h = '<header class="band"><div class="wrap">' +
+      '<div class="band-top">' + (tg && tg.BackButton ? '' : '<button class="back" data-action="back">‹ Orqaga</button>') + logoHtml() + '</div>' +
+      '<p class="band-title">To‘lov qilish</p>' +
+      '<p class="band-subtitle">' + (c.contractNo ? 'Shartnoma № ' + esc(c.contractNo) : '') + '</p></div></header>';
+
+    h += '<div class="group wrap"><h2 class="sec-h">Qaysi oy uchun to‘laysiz?</h2><ul class="list picks" role="radiogroup">';
+    shown.forEach(function (x, k) {
+      const late = x.status === 'overdue';
+      const sub = late ? 'Muddati o‘tgan, ' + x.overdueDays + ' kun' : (x.today ? 'Bugun to‘lash kerak' : (x.next ? 'Navbatdagi to‘lov' : (x.status === 'partial' ? 'Qisman to‘langan' : '')));
+      h += '<li><button class="row pick" role="radio" data-pick="' + k + '" aria-checked="' + (k === state.pick) + '">' +
+        '<span class="radio"></span><div class="row-main"><div class="row-title">' + esc(dateLong(x.date)) + '</div>' +
+        (sub ? '<div class="row-sub' + (late ? ' is-late' : (x.next || x.today ? ' is-next' : '')) + '">' + esc(sub) + '</div>' : '') +
+        '</div><div class="row-amt num">' + money(x.rest) + '</div></button></li>';
+    });
+    h += '</ul>';
+    if (!state.showAllPicks && list.length > shown.length) h += '<button class="btn ghost" data-action="morepicks">Boshqa oylarni ko‘rsatish</button>';
+    h += '</div>';
+
+    h += '<div class="group wrap"><ul class="list plain">' +
+      '<li class="row"><div class="row-main"><div class="row-sub" style="margin:0 0 2px">To‘lov summasi</div><div class="amount-big num">' + money(it.rest) + cur + '</div></div>' +
+      copyBtn(String(it.rest), 'Summa') + '</li>' +
+      '<li class="purpose"><div class="purpose-head"><span>To‘lov maqsadi</span><button class="copy-text" data-copy="purpose">Nusxa olish</button></div>' +
+      '<div class="purpose-text" id="purpose">' + esc(purpose) + '</div></li></ul></div>';
+
+    const details = (pay.details || []).filter(function (r) { return r && r[1]; });
+    if (details.length) {
+      h += '<div class="group wrap"><h2 class="sec-h">To‘lov rekvizitlari</h2><ul class="list plain">' + details.map(function (r) {
+        return '<li class="row"><div class="row-main"><div class="row-sub" style="margin:0">' + esc(r[0]) + '</div><div class="num req-val' + (String(r[1]).length >= 20 ? ' long' : '') + '">' + esc(r[1]) + '</div></div>' + copyBtn(r[1], r[0]) + '</li>';
+      }).join('') + '</ul></div>';
+    } else {
+      h += '<div class="group wrap"><ul class="list plain"><li class="row"><div class="row-main"><div class="row-sub" style="font-size:15px">Rekvizitlar uchun biz bilan bog‘laning.' + (d.support ? '\n' : '') + '</div><div class="row-sub" style="white-space:pre-line">' + linkPhones(esc(d.support || '')) + '</div></div></li></ul></div>';
+    }
+    if (pay.note) h += '<p class="note wrap">' + esc(pay.note) + '</p>';
+    if (!(tg && tg.MainButton)) h += '<div class="wrap"><button class="btn" data-action="copyall">Hammasini nusxalash</button></div>';
+    app.innerHTML = h;
+    state.copyAll = allText(details, it, purpose, d);
+    state.purpose = purpose;
+    setNative(true);
+  }
+
+  function copyBtn(value, label) {
+    return '<button class="copy" data-copy-value="' + esc(value) + '" aria-label="' + esc(label) + ': nusxa olish">' +
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V6.5a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"/></svg></button>';
+  }
+
+  function allText(details, it, purpose, d) {
+    const lines = details.map(function (r) { return r[0] + ': ' + r[1]; });
+    lines.push('Summa: ' + it.rest + ' ' + (d.currency || 'so‘m'));
+    lines.push('To‘lov maqsadi: ' + purpose);
+    return lines.join('\n');
+  }
+
+  /** Shablondagi [F.I.Sh.], [PINFL/STIR], [yil], [oy] ni shu oy ma’lumoti bilan almashtiradi (Code.gs dagi bilan bir xil). */
+  function purposeText(template, c, date) {
+    const p = parts(date);
+    return String(template || '')
+      .split('[F.I.Sh.]').join(c.fish || '')
+      .split('[PINFL/STIR]').join(c.pinfl || '')
+      .split('[ssuda ID]').join(c.pinfl || '')
+      .split('[yil]').join(p ? p.y : '')
+      .split('[oy]').join(p ? MONTHS[p.m - 1] : '');
+  }
+
+  function setNative(onPay) {
+    if (!tg) return;
+    try {
+      if (onPay) {
+        tg.BackButton.show();
+        tg.MainButton.setParams({ text: 'Hammasini nusxalash', color: '#0AAFAB', text_color: '#FFFFFF', is_visible: true, is_active: true });
+      } else {
+        tg.BackButton.hide();
+        tg.MainButton.hide();
+      }
+    } catch (e) {}
+  }
+
+  function copyAll() { if (state.view === 'pay' && state.copyAll) copyText(state.copyAll, 'Rekvizitlar va to‘lov maqsadi nusxalandi'); }
+
+  function copyText(text, msg) {
+    const done = function () { toast(msg || 'Nusxa olindi'); try { tg && tg.HapticFeedback.notificationOccurred('success'); } catch (e) {} };
+    const fallback = function () {
+      const ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); } catch (e) { toast('Nusxa olinmadi — matnni bosib turib belgilang'); }
+      document.body.removeChild(ta);
+    };
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, fallback);
+    else fallback();
+  }
+
+  let toastTimer = null;
+  function toast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg; t.classList.add('on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove('on'); }, 1800);
+  }
+
+  // ---------- Holat ekranlari ----------
+  const ICONS = {
+    phone: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg>',
+    search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>',
+    lock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10.5" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>',
+    warn: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 2.5 20h19L12 3.5Z"/><path d="M12 10v4.5M12 17.5v.01"/></svg>'
+  };
+
+  function renderState(d) {
+    let icon = ICONS.warn, title = '', text = '', btn = '';
+    switch (d.status) {
+      case 'not_linked':
+        icon = ICONS.phone;
+        title = 'Raqamingizni tasdiqlang';
+        text = state.tries > 0
+          ? 'Raqam hali tasdiqlanmadi. Agar shartnomada boshqa raqam yozilgan bo‘lsa, biz bilan bog‘laning.'
+          : 'Ma’lumotlaringizni ko‘rsatish uchun telefon raqamingiz kerak. U shartnomadagi raqam bilan solishtiriladi.';
+        btn = '<button class="btn" data-action="contact">Raqamni yuborish</button>';
+        break;
+      case 'not_found':
+        icon = ICONS.search;
+        title = 'Shartnoma topilmadi';
+        text = (d.phone ? d.phone + ' raqami bo‘yicha shartnoma yo‘q. ' : '') + 'Shartnomada boshqa raqam yozilgan bo‘lishi mumkin.' + (d.support ? '\n\n' + d.support : '');
+        break;
+      case 'outside':
+        icon = ICONS.lock; title = 'Ilovani Telegram’da oching'; text = 'Bu sahifa Kömak botidagi “Ilova” tugmasi orqali ochiladi.';
+        break;
+      case 'invalid':
+        icon = ICONS.lock; title = 'Kirish muddati tugagan'; text = 'Ilovani yoping va botdagi “Ilova” tugmasi orqali qayta oching.';
+        break;
+      case 'config':
+        title = 'Ilova sozlanmagan'; text = 'index.html faylidagi API_URL qatoriga Apps Script manzilini yozing.';
+        break;
+      case 'checking':
+        icon = ICONS.phone; title = 'Raqam tekshirilmoqda'; text = 'Bir necha soniya kuting.';
+        break;
+      default:
+        title = 'Ma’lumot yuklanmadi'; text = 'Internet aloqasini tekshirib, qayta urinib ko‘ring.';
+        btn = '<button class="btn" data-action="reload">Qayta urinish</button>';
+    }
+    app.innerHTML = '<header class="band"><div class="wrap">' + logoHtml() + '</div></header>' +
+      '<section class="state">' + icon + '<h1>' + esc(title) + '</h1><p>' + linkPhones(esc(text)) + '</p>' + btn + '</section>';
+  }
+
+  function renderSkeleton() {
+    app.innerHTML = '<header class="band"><div class="wrap">' + logoHtml() +
+      '<div class="sk" style="width:46%;height:14px;margin-top:22px"></div>' +
+      '<div class="sk" style="width:70%;height:38px;margin-top:10px"></div>' +
+      '<div class="sk" style="width:100%;height:48px;margin-top:20px;border-radius:14px"></div></div></header>' +
+      '<div class="wrap"><div class="sk" style="width:100%;height:130px;margin-top:20px;border-radius:14px"></div>' +
+      '<div class="sk" style="width:100%;height:56px;margin-top:22px"></div></div>';
+  }
+
+  // ---------- Hodisalar ----------
+  app.addEventListener('click', function (e) {
+    const t = e.target.closest('button');
+    if (!t) return;
+    const a = t.dataset.action;
+    if (t.dataset.tab) { state.tab = t.dataset.tab; haptic(); render(); }
+    else if (t.dataset.contract !== undefined) { state.contract = Number(t.dataset.contract); state.showAll = false; haptic(); render(); }
+    else if (t.dataset.goto !== undefined) {
+      state.tab = 'schedule';
+      if (!document.getElementById('i-' + t.dataset.goto)) state.showAll = true;
+      render();
+      const row = document.getElementById('i-' + t.dataset.goto);
+      if (row) { row.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' }); row.classList.add('flash'); }
+      haptic();
+    }
+    else if (t.dataset.pick !== undefined) { state.pick = Number(t.dataset.pick); haptic(); render(); }
+    else if (t.dataset.copyValue !== undefined) { copyText(t.dataset.copyValue); }
+    else if (t.dataset.copy === 'purpose') { copyText(state.purpose, 'To‘lov maqsadi nusxalandi'); }
+    else if (a === 'pay') { haptic(); openPay(); }
+    else if (a === 'back') { goBack(); }
+    else if (a === 'copyall') { copyAll(); }
+    else if (a === 'more') { state.showAll = true; render(); }
+    else if (a === 'morepicks') { state.showAllPicks = true; render(); }
+    else if (a === 'reload') { load(); }
+    else if (a === 'contact') { requestPhone(); }
+  });
+
+  function requestPhone() {
+    if (tg && tg.isVersionAtLeast && tg.isVersionAtLeast('6.9')) {
+      tg.requestContact(function (shared) {
+        if (!shared) return;
+        renderState({ status: 'checking' });
+        recheck();
+      });
+    } else if (tg) {
+      tg.close(); // eski Telegram: botdagi «Raqamni yuborish» tugmasidan foydalaniladi
+    }
+  }
+
+  function recheck() {
+    state.tries++;
+    setTimeout(function () {
+      request(tg.initData).then(function (d) {
+        if (d.status === 'not_linked' && state.tries < 5) { recheck(); return; }
+        show(d);
+      }).catch(function () { show({ status: 'error' }); });
+    }, 2500);
+  }
+
+  function haptic() { try { if (tg && tg.HapticFeedback) tg.HapticFeedback.selectionChanged(); } catch (e) {} }
+
+  // ---------- Yordamchilar ----------
+  function groupByYear(items, rowFn, plain) {
+    let h = '', year = null, idx = 0;
+    items.forEach(function (it) {
+      const y = String(it.date).slice(6, 10);
+      if (y !== year) {
+        if (year !== null) h += '</ul></div>';
+        h += '<div class="group wrap"><h2 class="sec-h">' + esc(y || '—') + '</h2><ul class="list' + (plain ? ' plain' : '') + '">';
+        year = y;
+      }
+      h += rowFn(it, it.i !== undefined ? it.i : idx);
+      idx++;
+    });
+    return h + (year !== null ? '</ul></div>' : '');
+  }
+  function emptyGroup(text) {
+    return '<div class="group wrap"><ul class="list plain"><li class="row"><div class="row-main"><div class="row-sub" style="font-size:15px">' + esc(text) + '</div></div></li></ul></div>';
+  }
+  function esc(s) {
+    return String(s === null || s === undefined ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function money(n) {
+    const v = Math.round(Number(n) || 0);
+    return (v < 0 ? '−' : '') + String(Math.abs(v)).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+  }
+  function parts(s) {
+    const m = String(s || '').match(/^(\d{2})\.(\d{2})\.(\d{4})$/);
+    return m ? { d: Number(m[1]), m: Number(m[2]), y: m[3] } : null;
+  }
+  function dateLong(s, noYear) { const p = parts(s); return p ? p.d + ' ' + MONTHS[p.m - 1] + (noYear ? '' : ' ' + p.y) : String(s || ''); }
+  function dayMonth(s) { const p = parts(s); return p ? p.d + ' ' + MONTHS[p.m - 1] : String(s || ''); }
+  function monthYear(s) { const p = parts(s); return p ? MONTHS[p.m - 1] + ' ' + p.y : ''; }
+  function daysText(n) { return n === 0 ? 'bugun' : n === 1 ? 'ertaga' : n + ' kundan keyin'; }
+  function capital(s) { return s ? s.charAt(0).toUpperCase() + s.slice(1) : s; }
+  function statusWord(it) { return { paid: 'to‘langan', overdue: 'muddati o‘tgan', partial: 'qisman to‘langan', pending: 'kutilmoqda' }[it.status] || ''; }
+  function linkPhones(html) {
+    return html.replace(/\+998[\d\s\-()]{9,16}\d/g, function (m) { return '<a href="tel:' + m.replace(/[^\d+]/g, '') + '">' + m + '</a>'; });
+  }
+
+  // ---------- Namoyish ma’lumoti (faqat ?demo bilan ochilganda) ----------
+  function demoData(kind) {
+    if (kind === 'notlinked') return { status: 'not_linked' };
+    if (kind === 'notfound') return { status: 'not_found', phone: '+998 XX XXX XX XX', support: 'Savollaringiz bo‘lsa, qo‘ng‘iroq qiling: +998 XX XXX XX XX' };
+    if (kind === 'error') return { status: 'error' };
+    const sched = [];
+    for (let n = 0; n < 30; n++) {
+      const mm = 6 + n, y = 2026 + Math.floor(mm / 12), m = (mm % 12) + 1;
+      const it = { date: '19.' + String(m).padStart(2, '0') + '.' + y, amount: 4333333, paid: 0, rest: 4333333, status: 'pending', lateDays: 0, overdueDays: 0 };
+      if (n < 3) { it.paid = 4333333; it.rest = 0; it.status = 'paid'; it.lateDays = [0, 4, 0][n]; }
+      else if (n === 3) { it.paid = 1500000; it.rest = 2833333; it.status = 'overdue'; it.overdueDays = 54; }
+      else if (n === 4) { it.status = 'overdue'; it.overdueDays = 23; }
+      else if (n === 5) { it.next = true; }
+      sched.push(it);
+    }
+    const onTime = [];
+    for (let n = 0; n < 24; n++) {
+      const mm = 8 + n, y = 2026 + Math.floor(mm / 12), m = (mm % 12) + 1;
+      const it = { date: '05.' + String(m).padStart(2, '0') + '.' + y, amount: 2083333, paid: 0, rest: 2083333, status: 'pending', lateDays: 0, overdueDays: 0 };
+      if (n < 4) { it.paid = 2083333; it.rest = 0; it.status = 'paid'; }
+      if (n === 4) { it.paid = 600000; it.rest = 1483333; it.status = 'partial'; it.next = true; }
+      onTime.push(it);
+    }
+    return {
+      status: 'ok', firstName: 'Anvar', name: 'Namuna Anvar Karimovich', reportDate: '12.12.2026', currency: 'so‘m',
+      support: 'Savollaringiz bo‘lsa, qo‘ng‘iroq qiling: +998 XX XXX XX XX\nIsh vaqti: 09:00–18:00',
+      payment: {
+        template: 'VMning 426-sonli qarori asosida "Ko\'mak" loyihasi doirasida YaTT "[F.I.Sh.]"ga ajratilgan ID [PINFL/STIR] sonli qarz mablag\'ining [yil]-yil [oy] oyi uchun qaytarish to\'lovi',
+        details: [['MFO', '00014'], ['Hisob raqami', '23402000300100001010'], ['Shaxsiy g‘azna hisob raqami', '307910860262777047908225009'], ['STIR', '311937149'], ['To‘lov kodi', '09510']],
+        note: 'Istalgan bank ilovasi yoki bank kassasi orqali rekvizitlar bo‘yicha to‘lashingiz mumkin.'
+      },
+      contracts: [
+        {
+          contractNo: '2025-0456', contractDate: '19.12.2025', pinfl: '12345678901234', fish: "Namuna Anvar Karim o'g'li", org: '“Namuna Ta’lim” NTM',
+          loan: 130000000, paid: 14500000, balance: 115500000, overdue: 7166666, penalty: 384000, totalDebt: 7550666, lateDays: 54,
+          next: { date: '19.12.2026', amount: 4333333, daysLeft: 7 }, schedule: sched,
+          payments: [{ date: '18.07.2026', amount: 4333333 }, { date: '23.08.2026', amount: 4333333 }, { date: '19.09.2026', amount: 4333334 }, { date: '02.11.2026', amount: 1500000 }],
+          paymentsTotal: 14500000
+        },
+        {
+          contractNo: '2026-0112', contractDate: '05.02.2026', pinfl: '12345678901234', fish: "Namuna Anvar Karim o'g'li", org: '',
+          loan: 50000000, paid: 8933332, balance: 41066668, overdue: 0, penalty: 0, totalDebt: 0, lateDays: 0,
+          next: { date: '05.01.2027', amount: 1483333, daysLeft: 24 }, schedule: onTime,
+          payments: [{ date: '04.09.2026', amount: 2083333 }, { date: '05.10.2026', amount: 2083333 }, { date: '03.11.2026', amount: 2083333 }, { date: '05.12.2026', amount: 2083333 }, { date: '07.12.2026', amount: 600000 }],
+          paymentsTotal: 8933332
+        }
+      ]
+    };
+  }
+</script>
+</body>
+</html>
