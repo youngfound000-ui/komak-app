@@ -184,6 +184,67 @@
   }
   .toast.on { opacity: 1; transform: translate(-50%, 0); }
 
+  /* ---------- Bo‘limlar menyusi ---------- */
+  .menu { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
+  .tile {
+    display: flex; flex-direction: column; align-items: flex-start; gap: 3px; min-height: 104px;
+    border: 0; border-radius: 16px; padding: 13px 14px 14px; text-align: left; cursor: pointer;
+    background: var(--section); color: var(--text);
+  }
+  .tile:active { transform: scale(.98); }
+  .tile-ic {
+    flex: none; width: 34px; height: 34px; margin-bottom: 7px; border-radius: 11px;
+    display: inline-flex; align-items: center; justify-content: center;
+    background: color-mix(in srgb, var(--accent) 13%, transparent); color: var(--accent);
+  }
+  .tile-ic svg { width: 20px; height: 20px; }
+  .tile-t { font-size: 15.5px; font-weight: 600; line-height: 1.25; }
+  .tile-s { font-size: 13px; line-height: 1.3; color: var(--hint); }
+  .tile-s.is-late { color: var(--late); font-weight: 600; }
+  .tile.primary { background: var(--accent); color: #fff; }
+  .tile.primary .tile-ic { background: rgba(255, 255, 255, .2); color: #fff; }
+  .tile.primary .tile-s { color: rgba(255, 255, 255, .86); }
+  .card { margin-top: 14px; padding: 14px 16px 12px; border-radius: 16px; background: var(--section); }
+  .card .track-box { margin-top: 0; }
+
+  /* ---------- Chek yuborish ---------- */
+  .input {
+    width: 100%; border: 0; border-radius: 12px; padding: 12px 14px; font: inherit; font-size: 16px;
+    background: var(--section); color: var(--text); -webkit-appearance: none; appearance: none;
+  }
+  select.input {
+    padding-right: 38px; cursor: pointer;
+    background-image: linear-gradient(45deg, transparent 50%, var(--hint) 50%), linear-gradient(135deg, var(--hint) 50%, transparent 50%);
+    background-position: calc(100% - 21px) 52%, calc(100% - 16px) 52%; background-size: 5px 5px; background-repeat: no-repeat;
+  }
+  textarea.input { display: block; min-height: 66px; resize: vertical; line-height: 1.4; }
+  .input:disabled { opacity: .6; }
+  .field-row { gap: 10px; }
+  .field-row .row-key { flex: none; }
+  .input.bare { flex: 1; min-width: 0; padding: 4px 0; border-radius: 0; background: transparent; text-align: right; }
+  .unit { color: var(--hint); }
+  .drop {
+    display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 22px 16px; border-radius: 16px;
+    border: 1.5px dashed color-mix(in srgb, var(--accent) 55%, transparent);
+    background: color-mix(in srgb, var(--accent) 6%, var(--section)); text-align: center; cursor: pointer;
+  }
+  .drop svg { width: 30px; height: 30px; color: var(--accent); }
+  .drop-t { font-size: 16px; font-weight: 600; color: var(--accent); }
+  .drop-s { max-width: 32ch; font-size: 13px; color: var(--hint); }
+  .preview { border-radius: 16px; overflow: hidden; background: var(--section); }
+  .preview img { display: block; width: 100%; max-height: 320px; object-fit: contain; background: color-mix(in srgb, var(--hint) 12%, transparent); }
+  .preview-bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 14px; font-size: 13px; color: var(--hint); }
+  .preview-bar label { color: var(--accent); font-weight: 600; font-size: 14px; cursor: pointer; }
+  .form-error { margin: 12px 2px 0; font-size: 14px; color: var(--late); }
+  .btn[disabled] { opacity: .5; cursor: default; }
+  .st { flex: none; padding: 4px 9px; border-radius: 999px; font-size: 12.5px; font-weight: 600; }
+  .st.wait { background: color-mix(in srgb, var(--part) 18%, transparent); color: color-mix(in srgb, var(--part) 70%, var(--text)); }
+  .st.ok { background: color-mix(in srgb, var(--paid) 16%, transparent); color: color-mix(in srgb, var(--paid) 65%, var(--text)); }
+  .st.no { background: color-mix(in srgb, var(--late) 14%, transparent); color: var(--late); }
+  .rc-note { margin-top: 4px; font-size: 13.5px; }
+  .call { color: inherit; text-decoration: none; }
+  .call-go { flex: none; font-size: 14px; font-weight: 600; color: var(--accent); }
+
   /* ---------- Pastki qism ---------- */
   .foot { margin-top: 26px; text-align: center; color: var(--hint); font-size: 13px; }
   .foot p { margin: 0 0 6px; white-space: pre-line; }
@@ -204,6 +265,7 @@
 
   @media (prefers-reduced-motion: reduce) {
     .track.anim .cell, .row.flash, .sk, .sync::before { animation: none; }
+    .tile:active { transform: none; }
     .toast { transition: none; }
   }
 </style>
@@ -228,7 +290,13 @@
   const LOGO_MARK = '<svg viewBox="0 0 118.5 118.8" aria-hidden="true"><path fill="currentColor" d="M100.5 62.3 L97.7 61 L92.8 59.7 L84.5 59.7 L80.3 60.7 L76 62.3 L69.8 66.3 L66.8 69.3 L64 73 L61.5 78 L60 82.2 L59.3 86.2 L59.3 92.3 L60 96.2 L61.3 100.3 L64.8 106.5 L67.8 110 L68.7 110.2 L69 109.8 L70.8 105 L73.7 100.8 L77.3 97.2 L78.3 96.7 L79.5 95.5 L86 92 L94.8 89.2 L99.5 87 L102.3 84.7 L105 81 L105.8 78.7 L106.7 74 L105.8 69.8 L104.2 65.8ZM5.5 2.8 L2.2 5.3 L0.5 7.2 L0.5 8.2 L0.8 8.7 L1.7 9.2 L3.8 11.5 L5.3 13.8 L6.3 17.3 L6.5 23.3 L5.2 32.2 L4.5 33.7 L3.7 37.7 L2.3 41.7 L1 48.8 L0.5 49.7 L0 54.5 L0 63.5 L0.7 69.8 L3.7 80.5 L8.3 90.2 L11.8 95.3 L18.3 102.8 L20.5 104.5 L21.7 105.8 L26.5 109.3 L33.2 113.2 L40.3 116 L49 118.2 L56.2 118.8 L63.7 118.7 L66.8 118.2 L67.2 117.7 L62.2 113.3 L54.7 105.2 L49 96.5 L48.7 95.3 L45.8 90.5 L43.2 83.7 L42.3 82.3 L41 76.7 L40.2 74.7 L38.5 65.5 L38.3 60 L38.8 49.7 L40.5 42 L42 38.3 L43.7 32.7 L44.3 28.5 L44.3 23.5 L44 21.2 L43 17.7 L41 13.8 L38.3 9.8 L35.5 6.8 L29.5 2.7 L26.3 1.3 L21.3 0.2 L15.8 0.2 L9 1.3ZM113.7 0.5 L112.7 0 L104.3 0 L93.3 1.2 L86.2 3 L80.3 5 L73.8 8.2 L69.7 10.7 L66.3 13.2 L60.8 18.2 L54.7 25.8 L54.5 26.5 L51.2 31.7 L47.8 39.3 L45.5 47.5 L44.5 55.2 L44.5 66 L45.8 72.8 L49 82.3 L51.3 87.3 L52.7 89.3 L53.2 88.8 L53.8 82 L56.5 73.8 L60.8 67.2 L66.7 61.5 L71 58.3 L77.8 54.7 L85.7 51.5 L94.5 49 L100.7 46.5 L103.8 44.8 L108.7 41.3 L112.7 36.7 L115.2 32.8 L117 28.2 L118.5 20.8 L118.5 14.8 L117.7 9.8 L116.7 6.3 L114.3 1.3Z"/></svg>';
   const LOGO_WORD = '<svg class="logo-word" viewBox="0 0 262.5 71.3" role="img" aria-label="kömak"><path fill="currentColor" fill-rule="evenodd" d="M173.3 32.2 L173.2 33 L173.8 34 L175.2 34 L176 33.5 L177.8 33.2 L179.8 32.3 L183.7 31.7 L188.7 31.7 L191 32.7 L193.3 35 L194.3 37.5 L194.5 43.7 L194.3 44.2 L193.5 44.8 L192.3 44.7 L189 45 L187 45.5 L184.8 45.7 L182.5 46.5 L181.2 46.7 L176.5 48.8 L173.3 51.3 L171.5 53.8 L171.2 55 L170.7 55.7 L170.3 56.8 L170.2 59.5 L170.3 61.8 L171.3 65 L172 66.3 L173.3 67.8 L175.2 69.3 L178 70.7 L180.5 71.2 L183.8 71.2 L186.2 70.7 L187.8 69.8 L189.2 69.5 L191.3 67.8 L193 66.2 L193.5 65.3 L194.3 65.2 L194.7 65.5 L194.7 68.5 L195 69.2 L196.8 70.7 L200.5 71 L204.7 70.8 L205.5 70.5 L207 70.5 L208 70 L209.8 69.7 L210.2 69.3 L210.2 68.8 L209.7 68.3 L207.5 67.8 L206.8 67.5 L206.5 67 L206.5 39 L206 35.3 L205.3 34.2 L205 32.5 L203.7 30.5 L201.5 28.5 L198 26.7 L193.7 25.8 L188.5 25.8 L183.8 26.7 L180.3 27.8 L179.3 28.5 L178.2 28.8 L174.8 30.8ZM193.7 47 L194.3 47.7 L194.5 48.3 L194.3 62.2 L194 62.8 L192 64.5 L190 65.2 L187 65.3 L185.3 64.3 L184 63 L183.2 61.7 L182.5 59.3 L182.3 57 L182.5 55.3 L183.2 53.3 L184.5 50.8 L187.8 48.3 L189.8 47.5 L192.3 47ZM93.5 30.7 L93.5 31.5 L94 32 L97.8 33.5 L98.5 34.3 L98.5 65.8 L98.3 66.8 L97.8 67.7 L94.8 68.3 L94.2 68.8 L94 69.7 L94.5 70.3 L114.8 70.3 L115.3 69.8 L115.3 69 L115 68.7 L111.3 67.5 L110.7 66.7 L110.5 65.7 L110.7 36.3 L111 35.2 L113.3 33.7 L114.8 33.3 L116 32.7 L118.5 32.3 L121.7 32.7 L123 33.5 L124 34.5 L125.2 39.2 L125.3 66.3 L125.2 67 L124.7 67.5 L122 68.5 L121.5 69 L121.7 70.2 L141 70.3 L141.8 69.8 L142 69.3 L141.5 68.7 L138.2 67.5 L137.3 66.3 L137.5 41.3 L137.2 39.7 L137.2 35.8 L137.3 35.2 L137.8 34.7 L140 33.5 L143.3 32.5 L146 32.3 L148.7 32.8 L150.3 34.5 L151.3 37.2 L151.7 40 L151.7 66.5 L151.3 67.2 L150.5 67.8 L148.3 68.7 L148 69 L148 69.8 L148.5 70.3 L167.7 70.3 L168.5 69.7 L168.2 68.7 L165.7 67.8 L165 67.8 L164 66.8 L163.8 38.2 L163.3 36.3 L163.2 34.2 L162.2 31.3 L159.8 28.3 L157.8 27 L156.7 26.5 L153.7 25.8 L149.8 25.8 L146 26.7 L144.2 27.7 L143 28 L141.5 29 L137.2 33.3 L136.7 33.3 L136.3 33 L135.8 31.7 L134.5 29.5 L132.7 27.7 L132 27.5 L130.8 26.7 L127.3 25.8 L123.3 25.8 L119.8 26.7 L117.3 27.8 L115.3 29.2 L111.2 33.2 L110.7 33.2 L110.3 32.7 L110.3 27.8 L109.2 26.5 L108.5 26.2 L107 26.2 L101 27.8 L99.2 28.7 L97.3 29 L96 29.7 L94.7 29.8ZM74.5 25.8 L68.2 25.7 L65.8 26 L61.3 27.3 L58.3 28.8 L55.3 31 L51.8 34.8 L50.5 37.2 L50.3 38 L49.2 40.3 L48.3 44.2 L48 51 L48.5 55.5 L49.5 59.2 L50.5 61.5 L52.3 64.3 L54.7 66.8 L57 68.5 L61.2 70.3 L65.5 71.2 L69.5 71.3 L74.5 70.7 L78.2 69.5 L82 67.3 L83.7 66.2 L86.5 63.2 L88.2 60.5 L90 56.2 L91 51.5 L91 43.5 L90.3 41.5 L90 38.8 L88 34.3 L85.2 30.7 L81.5 28 L80.3 27.7 L78.5 26.7 L76 26.3ZM69.2 27.8 L70.3 27.8 L71.7 28.2 L72.5 28.7 L74 30.2 L75.3 32.7 L75.5 33.8 L76.2 35 L77 40.7 L77.3 45.2 L77.3 53.3 L76.8 59 L76.2 62.3 L74.8 65.8 L74.2 66.8 L72.2 68.5 L70.2 69.2 L68 68.8 L66.5 68 L64.7 66 L63.8 64.3 L63 61.8 L62.2 58 L61.7 48.7 L61.8 41.7 L62.2 38.3 L63.3 33.2 L64.7 30.7 L65.8 29.3 L67.7 28.2ZM76.7 8.2 L74.7 9 L73.2 10.7 L72 13.2 L71.8 16 L72.3 18.2 L73.8 20.2 L76.2 21 L78.3 21 L80.7 20 L82.2 18.2 L83.2 15.3 L83.2 12.5 L82.5 10.5 L81.2 9 L79.3 8.2ZM63.7 8.2 L61.2 8.2 L59 8.8 L57.2 10.7 L56.3 12.5 L56 13.8 L56 16.2 L56.3 18 L57.5 19.8 L58.7 20.7 L60 21 L61.7 21 L63.8 20.5 L64.8 19.8 L65.8 18.7 L67 16.3 L67.2 12.3 L66.7 10.7 L65 8.8ZM0.8 3.7 L0 4.7 L0.5 5.7 L4.5 7 L5.2 7.8 L5.2 66.7 L4.2 67.7 L0.7 68.7 L0.2 69.2 L0.3 70 L0.7 70.3 L21.5 70.3 L22 69.7 L22 69.2 L21.5 68.7 L18.2 67.7 L17.3 66.8 L17 55 L17.5 54 L18.8 52.8 L19.3 52 L22.5 48.8 L23 48.8 L24.3 51 L24.5 51.8 L25.3 53.2 L27.5 58.2 L28.3 59.3 L28.5 60.3 L30.2 63.3 L31.3 66.2 L31.3 67.2 L30.8 67.7 L28.7 68.5 L28 68.5 L27.3 69 L27.3 69.7 L27.7 70.2 L49.7 70.3 L50.2 69.8 L50.2 69 L49.7 68.5 L46.8 67.7 L45.5 66.7 L44 63.5 L43.5 63 L38.3 53.3 L38 52.3 L37.3 51.5 L35 46.7 L34.3 45.8 L33.7 44.2 L33.2 43.7 L32.2 41.3 L31.3 40.2 L31.5 39 L39.7 30.8 L41 30 L45.5 28.8 L46 28.2 L45.8 27.5 L45 27 L43 27.2 L42 26.8 L40.8 27.2 L28.8 27 L28 27.3 L27.7 27.8 L27.7 28.3 L28 28.7 L29.2 29.2 L33.2 30 L33.8 30.5 L33.8 31.2 L17.8 50.3 L17.3 50.3 L17 50 L17.3 42.5 L17.3 2 L16 0.5 L15.3 0.2 L13.5 0.2 L11.5 0.5 L9.5 1.3 L5.8 2.2 L5 2.7 L3.7 2.8 L2.2 3.5ZM212.7 3.8 L212.2 4.7 L212.8 5.7 L215.5 6.7 L216.7 6.8 L217.3 8.2 L217.3 66.5 L216.5 67.7 L215.2 67.8 L212.5 68.8 L212.5 70 L213 70.3 L233.7 70.3 L234.2 69.8 L234.2 69.2 L233.8 68.8 L230 67.5 L229.3 66.5 L229.2 54.8 L231.7 51.8 L234.5 49 L235.2 49 L235.7 49.5 L237.5 53.2 L240.3 59.7 L243.7 66.3 L243.7 67.2 L243.2 67.7 L240.3 68.5 L239.5 69.2 L240 70.2 L262.2 70.2 L262.5 69.7 L262.3 68.8 L258.3 67.3 L257.5 66.3 L257.2 65.3 L255.5 62.8 L255.2 61.7 L254.3 60.7 L252.8 57.3 L248.7 50 L244.8 42.3 L243.3 40.2 L243.5 39.5 L252 30.7 L253.2 30 L254.5 29.8 L256 29.2 L257.7 28.8 L258 28.3 L258 27.5 L257.3 27 L242.3 27 L240 27.3 L239.7 27.8 L240 28.7 L241.2 29.2 L245.3 30 L246 30.5 L246 31.3 L242.5 35.2 L242.2 36 L233.7 45.8 L231.2 49.2 L229.7 50.5 L229.2 49.7 L229.2 1.5 L227.3 0.2 L226 0 L223 0.7 L221.2 1.5 L219.7 1.7 L218.3 2.3 L216.3 2.7 L214.3 3.5Z"/></svg>';
   const app = document.getElementById('app');
-  const state = { data: null, contract: 0, tab: 'schedule', view: 'main', pick: 0, showAll: false, showAllPicks: false, animate: false, tries: 0, syncing: false, stale: false };
+  const state = {
+    data: null, contract: 0, view: 'main', pick: 0, showAll: false, showAllPicks: false, animate: false, tries: 0,
+    syncing: false, stale: false, startDone: false,
+    rc: null, rcList: null, rcLoading: false, rcListError: false, rcSending: false
+  };
+  const VIEWS = { debt: 1, schedule: 1, pay: 1, payments: 1, receipt: 1, contact: 1 };
+  const START_VIEW = qs.get('view');
 
   // Qurilmada saqlangan oxirgi ma’lumot: ilova keyingi safar darhol ochiladi, yangisi orqada yuklanadi
   const UID = tg && tg.initDataUnsafe && tg.initDataUnsafe.user ? tg.initDataUnsafe.user.id : null;
@@ -260,7 +328,7 @@
     try { if (tg.isVersionAtLeast('6.1')) tg.setBackgroundColor('secondary_bg_color'); } catch (e) {}
     try {
       if (NATIVE_BACK) tg.BackButton.onClick(goBack);
-      if (NATIVE) tg.MainButton.onClick(copyAll);
+      if (NATIVE) tg.MainButton.onClick(onMainButton);
     } catch (e) {}
   }
 
@@ -301,6 +369,7 @@
       }
       state.data = d;
       if (state.contract >= d.contracts.length) state.contract = 0;
+      if (state.view === 'receipt') return; // to‘ldirilayotgan formani buzmaymiz
       render();
       return;
     }
@@ -319,24 +388,59 @@
     app.insertAdjacentHTML('beforeend', '<p class="slow-hint wrap">Ma’lumot tayyorlanmoqda, biroz kuting…</p>');
   }
 
-  function request(initData) {
+  function post(body, ms) {
     const ctrl = window.AbortController ? new AbortController() : null;
-    const timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 90000);
-    return fetch(API_URL, { method: 'POST', body: JSON.stringify({ action: 'data', initData: initData }), signal: ctrl ? ctrl.signal : undefined })
+    const timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, ms || 90000);
+    return fetch(API_URL, { method: 'POST', body: JSON.stringify(body), signal: ctrl ? ctrl.signal : undefined })
       .then(function (r) { clearTimeout(timer); return r.json(); });
+  }
+
+  function request(initData) {
+    return post({ action: 'data', initData: initData }, 90000);
   }
 
   function show(d) {
     state.data = d;
     if (state.contract >= ((d.contracts || []).length)) state.contract = 0;
-    if (d.status === 'ok') { state.tries = 0; state.animate = true; state.view = 'main'; render(); return; }
-    setNative(false);
+    if (d.status === 'ok') {
+      state.tries = 0;
+      state.animate = true;
+      state.view = 'main';
+      if (START_VIEW && !state.startDone) {
+        state.startDone = true;
+        if (VIEWS[START_VIEW]) { openView(START_VIEW); if (state.view !== 'main') return; }
+      }
+      render();
+      return;
+    }
+    hideNative();
     renderState(d);
   }
 
   function render() {
-    if (state.view === 'pay') renderPay(); else renderMain();
+    const v = state.view;
+    if (v === 'pay') renderPay();
+    else if (v === 'debt') renderDebt();
+    else if (v === 'schedule') renderSchedule();
+    else if (v === 'payments') renderPayments();
+    else if (v === 'receipt') renderReceipt();
+    else if (v === 'contact') renderContact();
+    else renderMain();
     state.animate = false;
+  }
+
+  function curContract() {
+    return state.data.contracts[state.contract];
+  }
+
+  function openView(v) {
+    if (!VIEWS[v]) return;
+    if (v === 'pay' && !unpaid(curContract()).length) { toast('Hozircha to‘lanadigan oy yo‘q'); return; }
+    state.view = v;
+    if (v === 'pay') { state.pick = 0; state.showAllPicks = false; }
+    if (v === 'receipt') loadReceipts();
+    render();
+    window.scrollTo(0, 0);
   }
 
   // ---------- Bosh ekran ----------
@@ -344,18 +448,49 @@
     const d = state.data;
     const c = d.contracts[state.contract];
     let h = '<header class="band"><div class="wrap">' + logoHtml() + chipsHtml(d) + bandHtml(c, d) + '</div></header>';
-    h += '<div class="wrap">' + factsHtml(c, d) + trackHtml(c) + '</div>';
-    if (c.totalDebt > 0 && c.next) {
-      h += '<div class="group wrap"><ul class="list plain"><li class="row"><div class="row-main">' +
-        '<div class="row-title">Keyingi to‘lov</div><div class="row-sub">' + esc(dateLong(c.next.date)) + ', ' + esc(daysText(c.next.daysLeft)) + '</div>' +
-        '</div><div class="row-amt num">' + money(c.next.amount) + '</div></li></ul></div>';
-    }
-    h += '<div class="wrap"><div class="seg" role="tablist" aria-label="Bo‘limlar">' +
-      tabBtn('schedule', 'Grafik') + tabBtn('payments', 'To‘lovlar') + tabBtn('contract', 'Shartnoma') + '</div></div>';
-    h += tabHtml(c, d);
+    h += menuHtml(c, d);
+    if ((c.schedule || []).length) h += '<div class="wrap"><div class="card">' + trackHtml(c) + '</div></div>';
     h += footHtml(d);
     app.innerHTML = h;
-    setNative(false);
+    setNative();
+  }
+
+  const TILE_ICONS = {
+    debt: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="6" width="17" height="13" rx="2.5"/><path d="M6 6V5.5A1.5 1.5 0 0 1 7.5 4h9A1.5 1.5 0 0 1 18 5.5V6"/><path d="M15.5 12.5h2.5"/></svg>',
+    schedule: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>',
+    pay: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3 10h18M7 15h3"/></svg>',
+    payments: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h12v17l-3-2-3 2-3-2-3 2z"/><path d="M9 8.5h6M9 12h6"/></svg>',
+    receipt: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6H8l1.5-2h5L16 6h1.5A2.5 2.5 0 0 1 20 8.5v8a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5z"/><circle cx="12" cy="12.5" r="3.5"/></svg>',
+    contact: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h3l1.5 4-2 1.5a11 11 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2 2A16 16 0 0 1 4.5 5.5a2 2 0 0 1 2-2z"/></svg>'
+  };
+
+  function menuHtml(c, d) {
+    const cur = ' ' + (d.currency || 'so‘m');
+    const s = c.schedule || [], p = c.payments || [];
+    const canPay = unpaid(c).length > 0;
+    const debt = c.totalDebt > 0 ? money(c.totalDebt) + cur
+      : (c.balance > 0 ? 'Muddati o‘tgan qarz yo‘q' : (c.loan ? 'Qarz to‘langan' : 'Ma’lumot kiritilmagan'));
+    const tiles = [
+      ['debt', 'Qarzdorlik', debt, c.totalDebt > 0 ? ' is-late num' : ''],
+      ['schedule', 'To‘lov grafigi', c.next ? 'Keyingi: ' + dateLong(c.next.date, true) : (s.length ? s.length + ' ta to‘lov' : 'Kiritilmagan'), ''],
+      ['pay', 'To‘lov qilish', canPay ? 'Rekvizitlar va maqsad' : 'To‘lanadigan oy yo‘q', ''],
+      ['payments', 'To‘lovlar tarixi', p.length ? p.length + ' ta to‘lov' : 'Hali to‘lov yo‘q', ''],
+      ['receipt', 'Chek yuborish', 'Chek rasmini yuklang', ''],
+      ['contact', 'Bog‘lanish', 'Operator bilan aloqa', '']
+    ];
+    return '<nav class="menu wrap" aria-label="Bo‘limlar">' + tiles.map(function (t) {
+      return '<button class="tile' + (t[0] === 'pay' && canPay ? ' primary' : '') + '" data-open="' + t[0] + '">' +
+        '<span class="tile-ic">' + TILE_ICONS[t[0]] + '</span><span class="tile-t">' + t[1] + '</span>' +
+        '<span class="tile-s' + t[3] + '">' + esc(t[2]) + '</span></button>';
+    }).join('') + '</nav>';
+  }
+
+  /** Bo‘lim sahifasining sarlavhasi. */
+  function subBand(title, c) {
+    return '<header class="band"><div class="wrap">' +
+      '<div class="band-top">' + (NATIVE_BACK ? '' : '<button class="back" data-action="back">‹ Orqaga</button>') + logoHtml() + '</div>' +
+      '<p class="band-title">' + esc(title) + '</p>' +
+      '<p class="band-subtitle">' + (c && c.contractNo ? 'Shartnoma № ' + esc(c.contractNo) : '') + '</p></div></header>';
   }
 
   function logoHtml() {
@@ -375,7 +510,6 @@
     const firstName = (tg && tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.first_name) || d.firstName || '';
     const cur = ' <span class="cur">' + esc(d.currency || 'so‘m') + '</span>';
     let h = '<p class="hello">' + syncHtml() + (firstName ? 'Assalomu alaykum, ' + esc(firstName) : 'Assalomu alaykum') + '</p>';
-    const canPay = unpaid(c).length > 0;
     if (!c.loan && !c.paid && !c.balance) {
       return h + '<p class="band-label">Holat</p><p class="band-sum small">Ma’lumot hali kiritilmagan</p>';
     }
@@ -391,7 +525,6 @@
     } else {
       h += '<p class="band-label">Asosiy qarz qoldig‘i</p><p class="band-sum num">' + money(c.balance) + cur + '</p>';
     }
-    if (canPay) h += '<button class="band-btn" data-action="pay">To‘lov qilish</button>';
     return h;
   }
 
@@ -401,18 +534,32 @@
     return '';
   }
 
-  function factsHtml(c, d) {
-    if (!c.loan && !c.paid && !c.balance) return '';
+  function debtListHtml(c, d) {
+    if (!c.loan && !c.paid && !c.balance) return emptyGroup('Bu shartnoma bo‘yicha moliyaviy ma’lumot hali kiritilmagan.');
     const cur = ' ' + (d.currency || 'so‘m');
     const rows = [];
-    if (c.overdue > 0) rows.push(['Muddati o‘tgan asosiy qarz', money(c.overdue) + cur, true]);
-    if (c.penalty > 0) rows.push(['Penya', money(c.penalty) + cur, true]);
-    rows.push(['Asosiy qarz qoldig‘i', money(c.balance) + cur]);
-    rows.push(['To‘langan', money(c.paid) + cur]);
-    if (c.totalDebt <= 0 && c.balance > 0) rows.unshift(['Muddati o‘tgan qarz', 'yo‘q']);
-    return '<div class="group"><ul class="list plain">' + rows.map(function (r) {
-      return '<li class="row"><span class="row-key">' + esc(r[0]) + '</span><span class="row-val num' + (r[2] ? ' is-late' : '') + '">' + esc(r[1]) + '</span></li>';
+    if (c.totalDebt > 0) {
+      rows.push(['Hozir to‘lash kerak', money(c.totalDebt) + cur, 'late strong']);
+      if (c.overdue > 0) rows.push(['Muddati o‘tgan asosiy qarz', money(c.overdue) + cur, 'late']);
+      if (c.penalty > 0) rows.push(['Penya', money(c.penalty) + cur, 'late']);
+      if (c.lateDays > 0) rows.push(['Kechikkan kunlar', c.lateDays + ' kun', 'late']);
+    } else if (c.balance > 0) {
+      rows.push(['Muddati o‘tgan qarz', 'yo‘q', '']);
+    }
+    rows.push(['Asosiy qarz qoldig‘i', money(c.balance) + cur, '']);
+    rows.push(['To‘langan', money(c.paid) + cur, '']);
+    rows.push(['Qarz miqdori', money(c.loan) + cur, '']);
+    return '<div class="group wrap"><ul class="list plain">' + rows.map(function (r) {
+      return '<li class="row' + (r[2].indexOf('strong') >= 0 ? ' total' : '') + '"><span class="row-key">' + esc(r[0]) + '</span>' +
+        '<span class="row-val num' + (r[2].indexOf('late') >= 0 ? ' is-late' : '') + '">' + esc(r[1]) + '</span></li>';
     }).join('') + '</ul></div>';
+  }
+
+  function nextRowHtml(c) {
+    if (!c.next) return '';
+    return '<div class="group wrap"><ul class="list plain"><li class="row"><div class="row-main">' +
+      '<div class="row-title">Keyingi to‘lov</div><div class="row-sub">' + esc(dateLong(c.next.date)) + ', ' + esc(daysText(c.next.daysLeft)) + '</div>' +
+      '</div><div class="row-amt num">' + money(c.next.amount) + '</div></li></ul></div>';
   }
 
   function trackHtml(c) {
@@ -443,16 +590,6 @@
       '<div class="track' + (state.animate ? ' anim' : '') + '" style="grid-template-columns:repeat(' + cols + ',1fr);max-width:' + maxW + 'px">' + cells + '</div>' +
       '<div class="track-ends"><span>' + esc(monthYear(s[0].date)) + '</span><span>' + esc(monthYear(s[s.length - 1].date)) + '</span></div>' +
       '</div><div class="legend">' + legend + '</div></div>';
-  }
-
-  function tabBtn(id, label) {
-    return '<button role="tab" data-tab="' + id + '" aria-selected="' + (state.tab === id) + '">' + label + '</button>';
-  }
-
-  function tabHtml(c, d) {
-    if (state.tab === 'payments') return paymentsHtml(c);
-    if (state.tab === 'contract') return contractHtml(c, d);
-    return scheduleHtml(c);
   }
 
   function scheduleHtml(c) {
@@ -495,21 +632,18 @@
 
   function contractHtml(c, d) {
     const s = c.schedule || [];
-    const cur = ' ' + (d.currency || 'so‘m');
     const rows = [['Shartnoma raqami', c.contractNo || '—'], ['Shartnoma sanasi', c.contractDate ? dateLong(c.contractDate) : '—']];
     if (c.pinfl) rows.push(['PINFL/STIR', c.pinfl]);
     if (c.org) rows.push(['Tashkilot', c.org]);
     if (d.name) rows.push(['Loyiha tashabbuskori', d.name]);
-    rows.push(['Qarz miqdori', money(c.loan) + cur], ['To‘langan', money(c.paid) + cur], ['Asosiy qarz qoldig‘i', money(c.balance) + cur]);
     if (s.length) rows.push(['To‘lovlar soni', s.length + ' ta'], ['Oxirgi to‘lov', dateLong(s[s.length - 1].date)]);
-    return '<div class="group wrap"><ul class="list plain">' + rows.map(function (r) {
+    return '<div class="group wrap"><h2 class="sec-h">Shartnoma</h2><ul class="list plain">' + rows.map(function (r) {
       return '<li class="row"><span class="row-key">' + esc(r[0]) + '</span><span class="row-val">' + esc(r[1]) + '</span></li>';
     }).join('') + '</ul></div>';
   }
 
   function footHtml(d) {
     return '<footer class="foot wrap"><p>' + esc(dateLong(d.reportDate)) + ' holatiga</p>' +
-      (d.support ? '<p>' + linkPhones(esc(d.support)) + '</p>' : '') +
       '<button class="btn ghost" data-action="reload" style="width:auto;display:inline-block;padding:10px 18px">Yangilash</button></footer>';
   }
 
@@ -517,14 +651,6 @@
   function unpaid(c) {
     return (c.schedule || []).map(function (it, i) { return Object.assign({ i: i }, it); })
       .filter(function (it) { return it.status !== 'paid' && it.rest > 0; });
-  }
-
-  function openPay() {
-    state.view = 'pay';
-    state.pick = 0;            // eng eski to‘lanmagan oy (muddati o‘tgani birinchi)
-    state.showAllPicks = false;
-    render();
-    window.scrollTo(0, 0);
   }
 
   function goBack() {
@@ -545,10 +671,7 @@
     const purpose = purposeText(pay.template, c, it.date);
     const shown = state.showAllPicks ? list : list.slice(0, 6);
 
-    let h = '<header class="band"><div class="wrap">' +
-      '<div class="band-top">' + (NATIVE_BACK ? '' : '<button class="back" data-action="back">‹ Orqaga</button>') + logoHtml() + '</div>' +
-      '<p class="band-title">To‘lov qilish</p>' +
-      '<p class="band-subtitle">' + (c.contractNo ? 'Shartnoma № ' + esc(c.contractNo) : '') + '</p></div></header>';
+    let h = subBand('To‘lov qilish', c);
 
     h += '<div class="group wrap"><h2 class="sec-h">Qaysi oy uchun to‘laysiz?</h2><ul class="list picks" role="radiogroup">';
     shown.forEach(function (x, k) {
@@ -582,7 +705,7 @@
     app.innerHTML = h;
     state.copyAll = allText(details, it, purpose, d);
     state.purpose = purpose;
-    setNative(true);
+    setNative();
   }
 
   function copyBtn(value, label) {
@@ -608,17 +731,41 @@
       .split('[oy]').join(p ? MONTHS[p.m - 1] : '');
   }
 
-  function setNative(onPay) {
+  /** Telegram’ning «Orqaga» va pastki asosiy tugmasi joriy sahifaga moslanadi. */
+  function setNative() {
     if (!NATIVE) return;
     try {
-      if (onPay) {
-        if (NATIVE_BACK) tg.BackButton.show();
+      const v = state.view;
+      if (NATIVE_BACK) { if (v === 'main') tg.BackButton.hide(); else tg.BackButton.show(); }
+      if (v === 'pay') {
         tg.MainButton.setParams({ text: 'Hammasini nusxalash', color: '#0AAFAB', text_color: '#FFFFFF', is_visible: true, is_active: true });
+        mainProgress(false);
+      } else if (v === 'receipt') {
+        const ok = canSendReceipt();
+        tg.MainButton.setParams({
+          text: state.rcSending ? 'Yuborilmoqda…' : 'Chekni yuborish', color: ok || state.rcSending ? '#0AAFAB' : '#8DB7B5',
+          text_color: '#FFFFFF', is_visible: true, is_active: ok
+        });
+        mainProgress(state.rcSending);
       } else {
-        if (NATIVE_BACK) tg.BackButton.hide();
         tg.MainButton.hide();
+        mainProgress(false);
       }
     } catch (e) {}
+  }
+
+  function mainProgress(on) {
+    try { if (on) tg.MainButton.showProgress(false); else tg.MainButton.hideProgress(); } catch (e) {}
+  }
+
+  function hideNative() {
+    if (!NATIVE) return;
+    try { if (NATIVE_BACK) tg.BackButton.hide(); tg.MainButton.hide(); } catch (e) {}
+  }
+
+  function onMainButton() {
+    if (state.view === 'pay') copyAll();
+    else if (state.view === 'receipt') submitReceipt();
   }
 
   function copyAll() { if (state.view === 'pay' && state.copyAll) copyText(state.copyAll, 'Rekvizitlar va to‘lov maqsadi nusxalandi'); }
@@ -642,6 +789,277 @@
     t.textContent = msg; t.classList.add('on');
     clearTimeout(toastTimer);
     toastTimer = setTimeout(function () { t.classList.remove('on'); }, 1800);
+  }
+
+  // ---------- Bo‘lim sahifalari ----------
+  function renderDebt() {
+    const d = state.data, c = curContract();
+    let h = subBand('Qarzdorlik', c) + debtListHtml(c, d) + nextRowHtml(c) + contractHtml(c, d);
+    if (unpaid(c).length) h += '<div class="wrap"><button class="btn" data-open="pay">To‘lov qilish</button></div>';
+    app.innerHTML = h;
+    setNative();
+  }
+
+  function renderSchedule() {
+    const c = curContract();
+    let h = subBand('To‘lov grafigi', c);
+    if ((c.schedule || []).length) h += '<div class="wrap"><div class="card">' + trackHtml(c) + '</div></div>';
+    h += scheduleHtml(c);
+    app.innerHTML = h;
+    setNative();
+  }
+
+  function renderPayments() {
+    const c = curContract();
+    app.innerHTML = subBand('To‘lovlar tarixi', c) + paymentsHtml(c);
+    setNative();
+  }
+
+  const PHONE_RE = /\+998[\d\s\-()]{9,16}\d/;
+
+  function renderContact() {
+    const d = state.data;
+    const lines = String(d.support || '').split('\n').map(function (l) { return l.trim(); }).filter(Boolean);
+    const rows = lines.map(function (l) {
+      const m = l.match(PHONE_RE);
+      if (!m) return '<li class="row"><div class="row-main"><div class="row-title">' + esc(l) + '</div></div></li>';
+      const label = l.slice(0, m.index).replace(/[\s:,–-]+$/, '') || 'Telefon';
+      return '<li><a class="row call" href="tel:' + m[0].replace(/[^\d+]/g, '') + '"><span class="tile-ic">' + TILE_ICONS.contact + '</span>' +
+        '<div class="row-main"><div class="row-title num">' + esc(m[0]) + '</div><div class="row-sub">' + esc(label) + '</div></div>' +
+        '<span class="call-go">Qo‘ng‘iroq</span></a></li>';
+    }).join('');
+    let h = subBand('Bog‘lanish', null);
+    h += rows ? '<div class="group wrap"><ul class="list plain">' + rows + '</ul></div>' : emptyGroup('Aloqa ma’lumoti hali kiritilmagan.');
+    h += '<p class="note wrap">To‘lov chekini «Chek yuborish» bo‘limi orqali yuborishingiz mumkin.</p>';
+    h += '<div class="wrap"><button class="btn ghost" data-open="receipt">Chek yuborish</button></div>';
+    app.innerHTML = h;
+    setNative();
+  }
+
+  // ---------- Chek yuborish ----------
+  const RC_ERRORS = {
+    invalid: 'Kirish muddati tugagan. Ilovani yopib, qayta oching.',
+    not_linked: 'Raqamingiz tasdiqlanmagan. Ilovani yopib, qayta oching.',
+    not_found: 'Shartnoma topilmadi. Biz bilan bog‘laning.',
+    bad_request: 'Shartnoma topilmadi. Ilovani yopib, qayta oching.',
+    bad_amount: 'To‘langan summani to‘g‘ri kiriting.',
+    bad_image: 'Rasm o‘qilmadi. Boshqa rasm tanlang.',
+    too_large: 'Rasm juda katta. Boshqa rasm tanlang.',
+    limit: 'Bugun juda ko‘p chek yuborildi. Ertaga qayta urinib ko‘ring yoki biz bilan bog‘laning.',
+    error: 'Chek yuborilmadi. Internet aloqasini tekshirib, qayta urinib ko‘ring.'
+  };
+
+  function rcDefaults(c) {
+    const first = unpaid(c)[0];
+    return {
+      contract: state.contract, due: first ? first.date : '', amount: first ? String(Math.round(first.rest)) : '',
+      touched: false, date: todayIso(), comment: '', image: null, busy: false, error: ''
+    };
+  }
+
+  function canSendReceipt() {
+    const rc = state.rc;
+    return !!(rc && rc.image && Number(rc.amount) > 0 && !rc.busy && !state.rcSending);
+  }
+
+  function renderReceipt() {
+    const d = state.data, c = curContract();
+    if (!state.rc || state.rc.contract !== state.contract) state.rc = rcDefaults(c);
+    const rc = state.rc;
+    const cur = d.currency || 'so‘m';
+    const off = state.rcSending ? ' disabled' : '';
+    const opts = unpaid(c).map(function (x) {
+      return '<option value="' + esc(x.date) + '"' + (x.date === rc.due ? ' selected' : '') + '>' +
+        esc(dateLong(x.date)) + ' — ' + money(x.rest) + ' ' + esc(cur) + '</option>';
+    }).join('') + '<option value=""' + (rc.due === '' ? ' selected' : '') + '>Boshqa to‘lov</option>';
+
+    let pic;
+    if (rc.busy) {
+      pic = '<div class="drop"><span class="drop-t">Rasm tayyorlanmoqda…</span></div>';
+    } else if (rc.image) {
+      pic = '<div class="preview"><img src="' + rc.image.dataUrl + '" alt="Chek rasmi">' +
+        '<div class="preview-bar"><span class="num">JPG, ' + Math.max(1, Math.round(rc.image.bytes / 1024)) + ' KB</span>' +
+        (state.rcSending ? '' : '<label for="rc-file">Boshqa rasm</label>') + '</div></div>';
+    } else {
+      pic = '<label for="rc-file" class="drop">' + TILE_ICONS.receipt.replace('<svg ', '<svg aria-hidden="true" ') +
+        '<span class="drop-t">Rasmni tanlang</span>' +
+        '<span class="drop-s">Chekning fotosurati yoki ilovadagi skrinshoti. JPG ko‘rinishida yuboriladi.</span></label>';
+    }
+
+    let h = subBand('Chek yuborish', c);
+    h += '<form class="wrap" id="rc-form" novalidate>' +
+      '<div class="group"><h2 class="sec-h">Qaysi to‘lov uchun?</h2><select id="rc-due" class="input" aria-label="Qaysi to‘lov uchun"' + off + '>' + opts + '</select></div>' +
+      '<div class="group"><h2 class="sec-h">To‘lov</h2><div class="list plain">' +
+        '<label class="row field-row"><span class="row-key">Summa</span><input id="rc-amount" class="input bare num" inputmode="numeric" autocomplete="off" placeholder="0" value="' +
+          esc(groupDigits(rc.amount)) + '"' + off + '><span class="unit">' + esc(cur) + '</span></label>' +
+        '<label class="row field-row"><span class="row-key">To‘lov sanasi</span><input id="rc-date" type="date" class="input bare" value="' +
+          esc(rc.date) + '" max="' + todayIso() + '"' + off + '></label>' +
+      '</div></div>' +
+      '<div class="group"><h2 class="sec-h">Chek rasmi</h2>' + pic + '<input id="rc-file" type="file" accept="image/*" hidden' + off + '></div>' +
+      '<div class="group"><h2 class="sec-h">Izoh (ixtiyoriy)</h2><textarea id="rc-comment" class="input" rows="2" maxlength="300" placeholder="Masalan: Payme orqali to‘ladim"' + off + '>' +
+        esc(rc.comment) + '</textarea></div>' +
+      (rc.error ? '<p class="form-error" role="alert">' + esc(rc.error) + '</p>' : '') +
+      '<p class="note" style="margin:10px 2px 0">Chek tekshirilgach, to‘lov hisobga olinadi. Holatini shu yerda ko‘rasiz.</p>' +
+      (NATIVE ? '' : '<button type="button" class="btn" data-action="send-receipt"' + (canSendReceipt() ? '' : ' disabled') + '>' +
+        (state.rcSending ? 'Yuborilmoqda…' : 'Chekni yuborish') + '</button>') +
+      '</form>';
+    h += '<div class="group wrap" id="rc-list">' + receiptListInner() + '</div>';
+    app.innerHTML = h;
+    setNative();
+  }
+
+  function receiptListInner() {
+    let h = '<h2 class="sec-h">Yuborilgan cheklar</h2>';
+    if (state.rcLoading && !state.rcList) {
+      return h + '<ul class="list plain"><li class="row"><div class="sk" style="width:62%;height:14px"></div></li>' +
+        '<li class="row"><div class="sk" style="width:44%;height:14px"></div></li></ul>';
+    }
+    const items = state.rcList || [];
+    if (!items.length) {
+      return h + '<ul class="list plain"><li class="row"><div class="row-sub" style="font-size:15px">' +
+        (state.rcListError ? 'Ro‘yxat yuklanmadi.' : 'Hali chek yuborilmagan.') + '</div></li></ul>';
+    }
+    return h + '<ul class="list plain">' + items.map(function (r) {
+      const st = receiptStatus(r.status);
+      const sent = parts(String(r.sent).slice(0, 10)) ? dateLong(String(r.sent).slice(0, 10), true) + String(r.sent).slice(10).replace(/^\s+/, ', ') : r.sent;
+      return '<li class="row"><div class="row-main"><div class="row-title">' + esc(r.month ? dateLong(r.month) + ' uchun' : 'Boshqa to‘lov') + '</div>' +
+        '<div class="row-sub"><span class="num">' + money(r.amount) + '</span> so‘m, ' + esc(sent) + ' da yuborilgan</div>' +
+        (r.note ? '<div class="rc-note">' + esc(r.note) + '</div>' : '') +
+        '</div><span class="st ' + st[0] + '">' + st[1] + '</span></li>';
+    }).join('') + '</ul>';
+  }
+
+  function receiptStatus(s) {
+    const v = String(s || '').toLowerCase();
+    if (v.indexOf('qabul') >= 0) return ['ok', 'Qabul qilindi'];
+    if (v.indexOf('rad') >= 0) return ['no', 'Rad etildi'];
+    return ['wait', 'Tekshirilmoqda'];
+  }
+
+  /** Faqat ro‘yxatni yangilaydi — to‘ldirilayotgan forma joyida qoladi. */
+  function patchReceiptList() {
+    const el = document.getElementById('rc-list');
+    if (el) el.innerHTML = receiptListInner();
+  }
+
+  function loadReceipts() {
+    if (state.rcList || state.rcLoading) return;
+    if (DEMO) { state.rcList = demoReceipts(); return; }
+    if (!(tg && tg.initData)) { state.rcList = []; return; }
+    state.rcLoading = true;
+    state.rcListError = false;
+    post({ action: 'receipts', initData: tg.initData }, 60000).then(function (res) {
+      state.rcLoading = false;
+      if (res && res.status === 'ok') state.rcList = res.items || [];
+      else state.rcListError = true;
+      if (state.view === 'receipt') patchReceiptList();
+    }).catch(function () {
+      state.rcLoading = false;
+      state.rcListError = true;
+      if (state.view === 'receipt') patchReceiptList();
+    });
+  }
+
+  function rcError(msg) {
+    if (!state.rc) return;
+    state.rc.error = msg;
+    if (state.view === 'receipt') render();
+    try { tg && tg.HapticFeedback.notificationOccurred('error'); } catch (e) {}
+  }
+
+  function pickImage(file) {
+    const rc = state.rc;
+    if (!rc) return;
+    if (file.type && !/^image\//.test(file.type)) { rcError('Faqat rasm tanlang: chek fotosurati yoki skrinshoti.'); return; }
+    rc.busy = true;
+    rc.error = '';
+    render();
+    compressImage(file).then(function (img) {
+      rc.busy = false;
+      rc.image = img;
+      if (state.view === 'receipt') render();
+    }).catch(function () {
+      rc.busy = false;
+      rc.image = null;
+      rcError('Rasmni ochib bo‘lmadi. Boshqa rasm tanlang (JPG yoki PNG).');
+    });
+  }
+
+  /** Rasmni 2000 px gacha kichraytirib, JPG ga aylantiradi (PNG va skrinshotlar ham). */
+  function compressImage(file) {
+    return new Promise(function (resolve, reject) {
+      const url = URL.createObjectURL(file);
+      const img = new Image();
+      img.onload = function () {
+        try {
+          const k = Math.min(1, 2000 / Math.max(img.naturalWidth, img.naturalHeight));
+          const w = Math.max(1, Math.round(img.naturalWidth * k)), h = Math.max(1, Math.round(img.naturalHeight * k));
+          const cv = document.createElement('canvas');
+          cv.width = w; cv.height = h;
+          const ctx = cv.getContext('2d');
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, w, h);
+          ctx.drawImage(img, 0, 0, w, h);
+          let q = 0.85, data = cv.toDataURL('image/jpeg', q);
+          while (data.length > 1400000 && q > 0.5) { q -= 0.1; data = cv.toDataURL('image/jpeg', q); }
+          URL.revokeObjectURL(url);
+          if (data.indexOf('data:image/jpeg;base64,') !== 0) { reject(new Error('jpeg')); return; }
+          const b64 = data.slice(data.indexOf(',') + 1);
+          resolve({ dataUrl: data, b64: b64, w: w, h: h, bytes: Math.round(b64.length * 3 / 4) });
+        } catch (e) { URL.revokeObjectURL(url); reject(e); }
+      };
+      img.onerror = function () { URL.revokeObjectURL(url); reject(new Error('decode')); };
+      img.src = url;
+    });
+  }
+
+  function submitReceipt() {
+    const rc = state.rc;
+    if (!rc || state.rcSending || rc.busy) return;
+    if (!rc.image) { rcError('Avval chek rasmini tanlang.'); return; }
+    if (!(Number(rc.amount) > 0)) { rcError('To‘langan summani kiriting.'); return; }
+    const c = state.data.contracts[rc.contract];
+    state.rcSending = true;
+    rc.error = '';
+    render();
+    const finish = function (res) {
+      state.rcSending = false;
+      if (res && res.status === 'sent') {
+        state.rcList = [res.receipt].concat(state.rcList || []);
+        state.rc = rcDefaults(c);
+        try { tg && tg.HapticFeedback.notificationOccurred('success'); } catch (e) {}
+        toast('Chek yuborildi');
+        if (state.view === 'receipt') {
+          render();
+          const list = document.getElementById('rc-list');
+          if (list) list.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+        }
+        return;
+      }
+      rcError(RC_ERRORS[res && res.status] || RC_ERRORS.error);
+    };
+    if (DEMO) {
+      setTimeout(function () {
+        finish({ ok: true, status: 'sent', receipt: { id: 'R-demo', sent: todayText() + ' 12:00', contractNo: c.contractNo, month: rc.due, amount: Number(rc.amount), payDate: todayText(), status: 'Yangi', note: '' } });
+      }, 900);
+      return;
+    }
+    post({
+      action: 'receipt', initData: tg && tg.initData, nid: c.pinfl, due: rc.due, amount: rc.amount,
+      payDate: rc.date, comment: rc.comment, image: rc.image.b64
+    }, 120000).then(finish).catch(function () { finish({ status: 'error' }); });
+  }
+
+  function groupDigits(v) {
+    return String(v || '').replace(/\D/g, '').replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+  }
+  function todayIso() {
+    const n = new Date();
+    return n.getFullYear() + '-' + String(n.getMonth() + 1).padStart(2, '0') + '-' + String(n.getDate()).padStart(2, '0');
+  }
+  function todayText() {
+    const t = todayIso();
+    return t.slice(8, 10) + '.' + t.slice(5, 7) + '.' + t.slice(0, 4);
   }
 
   // ---------- Holat ekranlari ----------
@@ -702,12 +1120,11 @@
     const t = e.target.closest('button');
     if (!t) return;
     const a = t.dataset.action;
-    if (t.dataset.tab) { state.tab = t.dataset.tab; haptic(); render(); }
+    if (t.dataset.open) { haptic(); openView(t.dataset.open); }
     else if (t.dataset.contract !== undefined) { state.contract = Number(t.dataset.contract); state.showAll = false; haptic(); render(); }
     else if (t.dataset.goto !== undefined) {
-      state.tab = 'schedule';
-      if (!document.getElementById('i-' + t.dataset.goto)) state.showAll = true;
-      render();
+      if (state.view !== 'schedule') { state.view = 'schedule'; render(); }
+      if (!document.getElementById('i-' + t.dataset.goto)) { state.showAll = true; render(); }
       const row = document.getElementById('i-' + t.dataset.goto);
       if (row) { row.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' }); row.classList.add('flash'); }
       haptic();
@@ -715,13 +1132,51 @@
     else if (t.dataset.pick !== undefined) { state.pick = Number(t.dataset.pick); haptic(); render(); }
     else if (t.dataset.copyValue !== undefined) { copyText(t.dataset.copyValue); }
     else if (t.dataset.copy === 'purpose') { copyText(state.purpose, 'To‘lov maqsadi nusxalandi'); }
-    else if (a === 'pay') { haptic(); openPay(); }
     else if (a === 'back') { goBack(); }
     else if (a === 'copyall') { copyAll(); }
+    else if (a === 'send-receipt') { submitReceipt(); }
     else if (a === 'more') { state.showAll = true; render(); }
     else if (a === 'morepicks') { state.showAllPicks = true; render(); }
     else if (a === 'reload') { load(); }
     else if (a === 'contact') { requestPhone(); }
+  });
+
+  // Chek formasi: qiymatlar holatda saqlanadi, sahifa qayta chizilsa ham yo‘qolmaydi
+  app.addEventListener('change', function (e) {
+    const t = e.target, rc = state.rc;
+    if (!rc) return;
+    if (t.id === 'rc-due') {
+      rc.due = t.value;
+      if (!rc.touched) {
+        const x = unpaid(curContract()).filter(function (it) { return it.date === rc.due; })[0];
+        rc.amount = x ? String(Math.round(x.rest)) : '';
+        const a = document.getElementById('rc-amount');
+        if (a) a.value = groupDigits(rc.amount);
+        setNative();
+      }
+    } else if (t.id === 'rc-date') {
+      rc.date = t.value;
+    } else if (t.id === 'rc-file') {
+      const f = t.files && t.files[0];
+      t.value = '';
+      if (f) pickImage(f);
+    }
+  });
+
+  app.addEventListener('input', function (e) {
+    const t = e.target, rc = state.rc;
+    if (!rc) return;
+    if (t.id === 'rc-amount') {
+      rc.amount = t.value.replace(/\D/g, '').slice(0, 13);
+      rc.touched = true;
+      const f = groupDigits(rc.amount);
+      if (t.value !== f) t.value = f;
+      const b = app.querySelector('[data-action="send-receipt"]');
+      if (b) b.disabled = !canSendReceipt();
+      setNative();
+    } else if (t.id === 'rc-comment') {
+      rc.comment = t.value;
+    }
   });
 
   function requestPhone() {
@@ -790,6 +1245,13 @@
   }
 
   // ---------- Namoyish ma’lumoti (faqat ?demo bilan ochilganda) ----------
+  function demoReceipts() {
+    return [
+      { id: 'R2', sent: '05.12.2026 11:20', contractNo: '2025-0456', month: '19.11.2026', amount: 1500000, payDate: '05.12.2026', status: 'Yangi', note: '' },
+      { id: 'R1', sent: '02.11.2026 09:05', contractNo: '2025-0456', month: '19.10.2026', amount: 4333333, payDate: '01.11.2026', status: 'Qabul qilindi', note: 'Hisobga olindi, rahmat.' }
+    ];
+  }
+
   function demoData(kind) {
     if (kind === 'notlinked') return { status: 'not_linked' };
     if (kind === 'notfound') return { status: 'not_found', phone: '+998 XX XXX XX XX', support: 'Savollaringiz bo‘lsa, qo‘ng‘iroq qiling: +998 XX XXX XX XX' };
